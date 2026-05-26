@@ -410,6 +410,35 @@ body {
   background: currentColor;
 }
 
+.issue-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  background: var(--red-bg);
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 100px;
+  margin-top: 6px;
+}
+.issue-indicator::before {
+  content: '!';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  background: var(--red);
+  color: white;
+  border-radius: 50%;
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 10px;
+}
+
 .overall-block {
   display: flex;
   align-items: baseline;
@@ -965,6 +994,169 @@ input[type="range"]::-moz-range-thumb {
 .low-pct { color: var(--red); }
 .zero-pct { color: var(--ink-mute); }
 
+/* === ISSUE / BLOCKER STYLING === */
+.task-row.has-issue {
+  background: linear-gradient(90deg, rgba(139,42,31,0.06) 0%, rgba(139,42,31,0.02) 100%);
+  border-left: 3px solid var(--red);
+  padding-left: 12px;
+}
+.task-row.has-issue:hover {
+  background: linear-gradient(90deg, rgba(139,42,31,0.1) 0%, rgba(139,42,31,0.04) 100%);
+}
+.issue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  background: var(--red-bg);
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+.issue-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse 2s infinite;
+}
+.task-issue-block {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--red-bg);
+  border-left: 2px solid var(--red);
+  border-radius: 2px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--red);
+}
+.task-issue-block strong {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 4px;
+  color: var(--red);
+}
+.task-issue-block .issue-owner {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  background: var(--red);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+}
+
+/* Issue summary panel */
+.issues-panel {
+  background: linear-gradient(135deg, var(--red-bg) 0%, #f5d8d0 100%);
+  border: 1px solid rgba(139,42,31,0.25);
+  border-left: 4px solid var(--red);
+  border-radius: 4px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+.issues-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.issues-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--red);
+  letter-spacing: -0.01em;
+}
+.issues-panel-title svg { flex-shrink: 0; }
+.issues-count {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: var(--red);
+  color: white;
+  border-radius: 100px;
+  letter-spacing: 0.04em;
+}
+.issues-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.issue-item {
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(139,42,31,0.15);
+  padding: 14px 16px;
+  border-radius: 3px;
+  display: grid;
+  grid-template-columns: 60px 1fr 180px;
+  gap: 16px;
+  align-items: start;
+  font-size: 13px;
+}
+.issue-item-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--red);
+  background: var(--red-bg);
+  padding: 4px 8px;
+  border-radius: 2px;
+  text-align: center;
+}
+.issue-item-content .issue-item-task {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.issue-item-content .issue-item-desc {
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.issue-item-owner {
+  font-size: 11px;
+  color: var(--red);
+  font-weight: 600;
+}
+.issue-item-owner .owner-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.issue-item-owner .owner-value {
+  display: inline-block;
+  padding: 4px 10px;
+  background: var(--red);
+  color: white;
+  border-radius: 2px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 720px) {
+  .issue-item { grid-template-columns: 1fr; }
+}
+
 .edit-controls {
   display: flex;
   justify-content: flex-end;
@@ -1131,12 +1323,12 @@ input[type="range"]::-moz-range-thumb {
   <div>Сүүлд шинэчилсэн: <span id="lastUpdate"></span></div>
 </footer>
 
-<script id="dashboardData" type="application/json">{"companies":[{"id":"TBN","name":"Таван Богд Нура ХХК","sector":"Ухаалаг төхөөрөмжийн худалдаа","status":"Идэвхтэй","tasks":[{"num":"1","name":"Үе шат 1: Дотоодын төлбөрийн системийн судалгаа, хөгжүүлэлт","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"1.1","name":"Шийдлийн судалгаа, шинжилгээ","responsible":"Б. Гантулга, Б. Золбоо, Г. Ану","support":"Б. Эрдэнэ, М.Бат-Эрдэнэ","description":"Shopify-ийн стандарт checkout болон тусдаа checkout хуудас гэсэн 2 шийдлийг судалж, тест хийсэн.","progress":1.0,"start":"2026-04-23T00:00:00","end":"2026-05-06T00:00:00","days":10,"is_phase":false},{"num":"1.2","name":"Шийдлийн сонголт боловсруулж, хороогоор батлуулах","responsible":"Г. Ану","support":"Б. Эрдэнэ, М.Бат-Эрдэнэ","description":"Тусдаа checkout хуудсыг сонгож, удирдлагаар батлуулсан. Shopify шимтгэлгүй, дотоодын банкуудтай уян хатан.","progress":1.0,"start":"2026-05-07T00:00:00","end":"2026-05-07T00:00:00","days":1,"is_phase":false},{"num":"1.3","name":"Төлбөрийн системийн back-end хөгжүүлэлт","responsible":"Б. Гантулга","support":"Г. Ану","description":"Дотоодын төлбөрийн системийн back-end logic, API болон QPay холболтын хөгжүүлэлтийг хийж, Shopify checkout flow-тэй уялдуулах","progress":1.0,"start":"2026-05-01T00:00:00","end":"2026-05-12T00:00:00","days":8,"is_phase":false},{"num":"1.4","name":"Checkout хуудас хөгжүүлэлтийн UI/UX дизайн гаргах","responsible":"Б. Энх-Амар","support":"Г. Ану, Б. Гантулга","description":"Дотоодын төлбөрийн системийн шийдэл бүхий B2C checkout хуудасны ерөнхий дизайн layout гаргах","progress":1.0,"start":"2026-05-05T00:00:00","end":"2026-05-06T00:00:00","days":2,"is_phase":false},{"num":"1.5","name":"Checkout хуудасны front-end хөгжүүлэлт ","responsible":"Б. Золбоо","support":"Б. Гантулга, Б. Энх-Амар","description":"Тусдаа checkout хуудасны front-end хөгжүүлэлтийг хийх","progress":1.0,"start":"2026-05-11T00:00:00","end":"2026-05-11T00:00:00","days":1,"is_phase":false},{"num":"1.6","name":"Checkout хуудасны сервэр нээлгэх","responsible":"Б. Золбоо","support":"Г. Ану, Дэд бүтцийн алба","description":"Checkout хуудас байршуулах зориулалттай сервэр орчны ерөнхий ажиллагааг тодорхойлж, сервер нээлгэн, deployment болон хандалтын тохиргоог хийх","progress":1.0,"start":"2026-05-12T00:00:00","end":"2026-05-12T00:00:00","days":1,"is_phase":false},{"num":"1.7","name":"Checkout хуудасны домэйн авах, тохиргоо хийх","responsible":"Б. Золбоо","support":"Б. Гантулга","description":"Checkout хуудасны domain болон SSL тохиргоог хийж, production орчинд холбох","progress":1.0,"start":"2026-05-13T00:00:00","end":"2026-05-13T00:00:00","days":1,"is_phase":false},{"num":"1.8","name":"Checkout хуудасны ерөнхий ажиллагаа тест","responsible":"Б. Мөнхтуул","support":"Б. Золбоо","description":"Checkout flow, form validation, responsive байдал болон хэрэглэгчийн ерөнхий ажиллагааны тест хийх","progress":1.0,"start":"2026-05-12T00:00:00","end":"2026-05-12T00:00:00","days":1,"is_phase":false},{"num":"1.9","name":"QPay credentials авах- дэмжлэг","responsible":"Б. Баярням","support":"Г. Ану","description":"Таван Богд Нура ХХК QPay-д мерчантаар бүртгүүлсэний дагуу холбогдох credentials-г авч холболтыг хийлгэх","progress":0.3,"start":"2026-05-15T00:00:00","end":"2026-05-25T00:00:00","days":7,"is_phase":false},{"num":"1.10","name":"QPay холболт тест хийх","responsible":"Б. Мөнхтуул","support":"Б. Гантулга","description":"QPay төлбөр үүсэх, callback хүлээн авах, гүйлгээний төлөв шинэчлэгдэх процессуудыг тестлэх","progress":0.0,"start":"2026-05-21T00:00:00","end":"2026-05-22T00:00:00","days":2,"is_phase":false},{"num":"1.11","name":"Нэвтрүүлэлтийн дараах төлбөрийн систем үндсэн тест","responsible":"Б. Мөнхтуул","support":"Б. Гантулга","description":"Production орчинд төлбөрийн системийн үндсэн урсгал, гүйлгээ амжилттай бүртгэгдэх болон алдааны нөхцөлүүдийг шалгаж тест хийх","progress":0.7,"start":"2026-05-15T00:00:00","end":"2026-05-28T00:00:00","days":10,"is_phase":false},{"num":"2","name":"Үе шат 2: Shopify нэвтрүүлэлт - Ухаалаг төхөөрөмжийн худалдаа","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"2.1","name":"Бүтээгдэхүүний дата бэлтгэх","responsible":"Борлуулалтын баг","support":"Г. Ану","description":"Бүтээгдэхүүний нэр, тайлбар, зураг, үнэ, ангилал, контентын мэдээллийг бэлтгэж өгнө.","progress":0.3,"start":"2026-05-12T00:00:00","end":"2026-05-20T00:00:00","days":7,"is_phase":false},{"num":"2.2","name":"Вэбсайтын контент, дата бэлтгэх","responsible":"Маркетингийн баг","support":"Г. Ану","description":"Вэбсайтад орох контент, дата мэдээллийг нэгтгэн явуулах","progress":0.3,"start":"2026-05-13T00:00:00","end":"2026-05-21T00:00:00","days":null,"is_phase":false},{"num":"2.3","name":"Theme худалдан авах, customize хийх","responsible":"Борлуулалт, маркетингийн баг","support":"Г. Ану","description":"https://themes.shopify.com/themes/futurer/presets/basser","progress":0.1,"start":"2026-05-12T00:00:00","end":"2026-05-20T00:00:00","days":7,"is_phase":false},{"num":"2.4","name":"Shopify дэлгүүр advanced эрх дээр худалдан авч, үүсгэх","responsible":"Б. Золбоо","support":"Г. Ану","description":"Shopify Advanced дээр дэлгүүр үүсгэх, theme суулгах, брэндийн өнгө, логод тохируулах.","progress":1.0,"start":"2026-05-07T00:00:00","end":"2026-05-07T00:00:00","days":1,"is_phase":false},{"num":"2.5","name":"Домэйн тохируулах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Компанийн домэйн холбох, SSL идэвхжүүлэх","progress":0.0,"start":"2026-05-25T00:00:00","end":"2026-05-25T00:00:00","days":1,"is_phase":false},{"num":"2.6","name":"Бүтээгдэхүүний мастер датаг янзалж, импорт хийх","responsible":"Б. Гантулга","support":"Борлуулалтын баг","description":"Бүтээгдэхүүний дата, зураг, тайлбар, үнэ, хувилбаруудыг Shopify дээр оруулах.","progress":0.7,"start":"2026-05-20T00:00:00","end":"2026-05-25T00:00:00","days":4,"is_phase":false},{"num":"2.7","name":"Бүтээгдэхүүнийг ангилах, collection-д хуваарилах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Барааны ангилал, цэсний бүтэц, коллекцийг Shopify дээр тохируулах.","progress":1.0,"start":"2026-05-20T00:00:00","end":"2026-05-25T00:00:00","days":4,"is_phase":false},{"num":"2.8","name":"ERP интеграцтай холбоотой шаардлага боловсруулах","responsible":"Г. Ану","support":"Б. Золбоо, Б. Гантулга","description":"Shopify болон Odoo ERP v19 системийн интеграцтай холбоотой хөгжүүлэлтийн ажлын шаардлагыг тодорхойлж, хөгжүүлэлтийн даалгавар боловсруулж хүргүүлэх","progress":1.0,"start":"2026-05-19T00:00:00","end":"2026-05-19T00:00:00","days":1,"is_phase":false},{"num":"2.9","name":"ERP интеграц- Үлдэгдэл","responsible":"Б. Золбоо","support":"Г. Ану","description":"ERP-ийн бодит үлдэгдлийг Shopify-д шинэчлэх хоёр чиглэлт синхрон хөгжүүлэлт.","progress":0.3,"start":"2026-05-15T00:00:00","end":"2026-05-28T00:00:00","days":10,"is_phase":false},{"num":"2.10","name":"ERP интеграц- Захиалга","responsible":"Б. Золбоо","support":"Г. Ану","description":"Shopify захиалга ERP-д автоматаар үүсгэх, харилцагч таних, төлөв удирдах хөгжүүлэлт.","progress":0.2,"start":"2026-05-18T00:00:00","end":"2026-05-30T00:00:00","days":10,"is_phase":false},{"num":"2.11","name":"ERP интеграц- Хүргэлт","responsible":"Б. Золбоо","support":"Г. Ану","description":"Хүргэлтийн төлвийг ERP-аас Shopify руу шинэчлэх хөгжүүлэлт.","progress":0.1,"start":"2026-05-20T00:00:00","end":"2026-05-30T00:00:00","days":8,"is_phase":false},{"num":"2.12","name":"Checkout хуудсыг Shopify дэлгүүрт холбох, апп суурилуулах","responsible":"Б. Гантулга","support":"Г. Ану","description":"1-р үе шатанд хөгжүүлсэн checkout хуудсыг Shopify дэлгүүрт холбох, QPay идэвхжүүлэх.","progress":1.0,"start":"2026-05-25T00:00:00","end":"2026-05-28T00:00:00","days":4,"is_phase":false},{"num":"2.13","name":"Бүрэн тест","responsible":"Б. Мөнхтуул","support":"Хөгжүүлэгчид","description":"Захиалга, төлбөр, үлдэгдэл, хүргэлт, ERP синхрон, аюулгүй байдлын бүрэн тест.","progress":0.0,"start":"2026-05-28T00:00:00","end":"2026-05-31T00:00:00","days":2,"is_phase":false},{"num":"2.14","name":"Privacy Policy байршуулах","responsible":"Б. Золбоо","support":"Г. Ану","description":"Нууцлалын бодлого хуудсыг Shopify дэлгүүрт байршуулах.","progress":0.0,"start":"2026-05-25T00:00:00","end":"2026-05-28T00:00:00","days":4,"is_phase":false},{"num":"2.15","name":"Дэлгүүр нээх (Go-Live)","responsible":"Б. Гантулга","support":"Г. Ану","description":"Бүх тест амжилттай дууссаны дараа дэлгүүрийг нийтэд нээнэ.","progress":0.0,"start":"2026-06-01T00:00:00","end":"2026-06-01T00:00:00","days":1,"is_phase":false},{"num":"2.16","name":"Тогтворжуулалт, Shopify ашиглалтын сургалт орох","responsible":"Г. Ану","support":"Хөгжүүлэгчид","description":"Нээсний дараах эхний 2 долоо хоногт алдаа засах, гүйцэтгэлийн хяналт.","progress":0.0,"start":"2026-06-01T00:00:00","end":"2026-06-15T00:00:00","days":11,"is_phase":false},{"num":"3","name":"Үе шат 3: B2B байгууллагын худалдааны шийдэл","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"3.1","name":"B2B шаардлага тодорхойлох","responsible":"Г. Ану","support":"Б. Гантулга","description":"Байгууллагын худалдан авагчдын хэрэгцээ, бөөний үнийн бодлого, нэхэмжлэхийн процессыг тодорхойлох.","progress":1.0,"start":"2026-05-15T00:00:00","end":"2026-05-15T00:00:00","days":1,"is_phase":false},{"num":"3.2","name":"B2B login хуудас UI/UX дизайн гаргах","responsible":"Б. Энх-Амар","support":"Г. Ану, Б. Гантулга","description":"Байгууллагууд тусдаа нэвтэрч бөөний худалдан авалтын захиалга үүсгэх хуудасны дизайн гаргах","progress":0.5,"start":"2026-06-01T00:00:00","end":"2026-06-05T00:00:00","days":5,"is_phase":false},{"num":"3.3","name":"B2B портал хөгжүүлэлт","responsible":"Б. Гантулга","support":"Г. Ану","description":"Нэвтрэлт, бөөний үнэ, сагс, захиалга илгээх, нэхэмжлэхээр төлбөр функцүүдийг хөгжүүлэх.","progress":0.5,"start":"2026-05-19T00:00:00","end":"2026-06-15T00:00:00","days":20,"is_phase":false},{"num":"3.4","name":"B2B ERP интеграц","responsible":"Б. Гантулга","support":"ERP хөгжүүлэлтийн баг","description":"B2B захиалга ERP-д автоматаар үүсэх, нэхэмжлэх үүсэх, төлбөрийн төлөв хянах интеграц.","progress":0.0,"start":"2026-06-05T00:00:00","end":"2026-06-12T00:00:00","days":6,"is_phase":false},{"num":"3.5","name":"B2B бүртгэлийн хуудасны тест","responsible":"Б. Мөнхтуул","support":"Б. Гантулга","description":"Байгууллагын хэрэглэгчидтэй UAT тест, нэхэмжлэхийн урсгал шалгах.","progress":0.0,"start":"2026-06-10T00:00:00","end":"2026-06-13T00:00:00","days":3,"is_phase":false},{"num":"3.6","name":"B2B портал нэвтрүүлэх","responsible":"Б. Гантулга","support":"Г. Ану","description":"Тест амжилттай дууссаны дараа B2B порталыг байгууллагын хэрэглэгчдэд нээнэ.","progress":0.0,"start":"2026-06-15T00:00:00","end":"2026-06-15T00:00:00","days":1,"is_phase":false}]},{"id":"TBI","name":"Таван Богд Интернэйшнл ХХК","sector":"Дарсны брэнд - Шингэн хүнсний худалдаа","status":"Эхэлсэн","tasks":[{"num":"1","name":"Үе шат 1: TBI талаас гүйцэтгэх ажлууд","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"1.1","name":"Shopify Advanced дээр админ эрх тохируулах","responsible":"Систем админ М. Нарангарав","support":"Г. Ану","description":"Shopify Advanced эрхийг эхний 3 сарын 1 ам.долларын хөнгөлөлттэй авч дэлгүүрийг нээх","progress":1.0,"start":"2026-05-07T00:00:00","end":"2026-05-07T00:00:00","days":1,"is_phase":false},{"num":"1.2","name":"Shopify Plus эрхийн тохиргоог авах","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"Shopify талтай холбогдож компанийн санхүүгийн тайлангаа явуулах, 1 жилийн гэрээ хийх ","progress":0.5,"start":"2026-04-29T00:00:00","end":"2026-05-20T00:00:00","days":null,"is_phase":false},{"num":"1.3","name":"Бүтээгдэхүүн үүсгэх","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"Бүтээгдэхүүний мастер датаг оруулах (SKU, зураг, тайлбар г.м мэдээлэл)","progress":0.5,"start":"2026-07-15T00:00:00","end":"2026-07-30T00:00:00","days":12,"is_phase":false},{"num":"1.4","name":"Theme худалдан авах, customize хийх","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"https://themes.shopify.com/themes/vincent/presets/oakland","progress":0.2,"start":"2026-05-13T00:00:00","end":"2026-05-14T00:00:00","days":null,"is_phase":false},{"num":"1.5","name":"Загвар (theme) сонгох, publish хийх, үндсэн хуудас тохируулах ","responsible":"Маркетингийн албаны дарга Б. Ганхүсэл","support":"Бизнес хариуцагч","description":"Худалдан авсан theme-тэй холбоотой тохиргоог хийх","progress":0.8,"start":"2026-05-15T00:00:00","end":"2026-05-29T00:00:00","days":null,"is_phase":false},{"num":"1.6","name":"Домэйн, SSL тохиргоо","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"Вэбсайтын домэйн холболт хийх, DNS тохиргоо болон SSL сертификатыг идэвхжүүлж аюулгүй холболтыг хангах","progress":1.0,"start":"2026-05-14T00:00:00","end":"2026-05-15T00:00:00","days":null,"is_phase":false},{"num":"1.7","name":"Оч 7.7 ERP технологийн боломжууд тодорхойлох, холболт дээр мэдээлэл өгөх, нэмэлт хөгжүүлэлт шаардлагатай эсэх","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"Нэвтрүүлэлтийн багт боломжит холболтын талаар мэдээлэл авах, шаардлагатай бол ERP хариуцагч талаар нэмэлт хөгжүүлэлт хийлгэх","progress":0.0,"start":"2026-05-07T00:00:00","end":"2026-06-30T00:00:00","days":null,"is_phase":false},{"num":"2","name":"Үе шат 2: Shopify нэвтрүүлэлт","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"2.1","name":"Вэбсайтын тохиргоо шалгах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Вэбсайтын үндсэн тохиргоо, контент, navigation болон publish төлөвийг шалгаж баталгаажуулах\n","progress":0.0,"start":"2026-06-19T00:00:00","end":"2026-06-30T00:00:00","days":8,"is_phase":false},{"num":"2.2","name":"Бүтээгдэхүүний дата тулгах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Бүтээгдэхүүний мастер дата, ангилал, үнэ, зураг болон бусад шаардлагатай мэдээллийг системд тулгаж шалгах","progress":0.0,"start":"2026-06-20T00:00:00","end":"2026-07-01T00:00:00","days":8,"is_phase":false},{"num":"2.3","name":"Төлбөрийн системийн апп суулгах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Дотоодын төлбөрийн системийн апп суулгаж, Shopify checkout-той холбон үндсэн тохиргоог хийх","progress":0.0,"start":"2026-06-21T00:00:00","end":"2026-07-02T00:00:00","days":null,"is_phase":false},{"num":"2.4","name":"ERP интеграц","responsible":"Б. Золбоо","support":"Г. Ану","description":"OdooERP интеграц нэвтрүүлэх.","progress":0.0,"start":"2026-06-22T00:00:00","end":"2026-07-03T00:00:00","days":10,"is_phase":false},{"num":"2.5","name":"Тест ба Go-Live","responsible":"Б. Гантулга, Б. Золбоо","support":"Технологи хариуцагч","description":"Бүрэн тест хийж, дэлгүүрийг нээх.","progress":0.0,"start":"2026-06-23T00:00:00","end":"2026-07-04T00:00:00","days":9,"is_phase":false},{"num":"3","name":"Үе шат 3: B2B шийдэл","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"3.1","name":"B2B шаардлага","responsible":"Бизнес хариуцагч","support":"","description":"B2B байгууллагын худалдааны шаардлага тодорхойлох.","progress":0.5,"start":"2026-05-07T00:00:00","end":"2026-05-07T00:00:00","days":1,"is_phase":false},{"num":"3.2","name":"B2B нэвтрүүлэлт","responsible":"Технологи хариуцагч","support":"","description":"Нура дээр хэрэгжсэн B2B порталыг тохируулж нэвтрүүлэх.","progress":0.0,"start":"2026-09-10T00:00:00","end":"2026-09-20T00:00:00","days":7,"is_phase":false}]},{"id":"UBF","name":"Улаанбаатар Гурил ХХК","sector":"Мон Бийф - Гурил, гурилан бүтээгдэхүүн","status":"Эхэлсэн","tasks":[{"num":"1","name":"Үе шат 1: Бэлтгэл судалгаа","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"1.1","name":"Бүтээгдэхүүний цахим худалдааны загвар","responsible":"Бизнес хариуцач","support":"Борлуулалт","description":"Хүнсний барааны цахим худалдааны загвар, хүргэлтийн зохион байгуулалт судлах.","progress":0.0,"start":"2026-09-01T00:00:00","end":"2026-09-15T00:00:00","days":11,"is_phase":false},{"num":"1.2","name":"B2B бөөний сувгийн нөхцөл","responsible":"Бизнес хариуцач","support":"","description":"Бөөний худалдаачдын одоогийн харилцааг цахим хэлбэрт шилжүүлэх судалгаа.","progress":0.0,"start":"2026-09-15T00:00:00","end":"2026-09-30T00:00:00","days":12,"is_phase":false},{"num":"2","name":"Үе шат 2: Shopify нэвтрүүлэлт","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"2.1","name":"Дэлгүүр үүсгэх","responsible":"Технологи хариуцач","support":"","description":"Shopify дэлгүүр үүсгэх, theme, домэйн тохируулах.","progress":1.0,"start":"2026-05-06T00:00:00","end":"2026-05-07T00:00:00","days":2,"is_phase":false},{"num":"2.2","name":"Бүтээгдэхүүний дата","responsible":"Борлуулалт","support":"","description":"Гурил, гурилан бүтээгдэхүүний дата бэлтгэх.","progress":0.0,"start":"2026-10-01T00:00:00","end":"2026-10-15T00:00:00","days":11,"is_phase":false},{"num":"2.3","name":"ERP интеграц /Odoo ERP15/","responsible":"Технологи хариуцач","support":"","description":"OdooERP интеграц нэвтрүүлэх.","progress":0.0,"start":"2026-10-10T00:00:00","end":"2026-10-25T00:00:00","days":10,"is_phase":false},{"num":"2.4","name":"Хүргэлтийн зохион байгуулалт","responsible":"Бизнес хариуцач","support":"","description":"Хүнсний барааны хүргэлтийн логистикийг тохируулах.","progress":0.0,"start":"2026-10-15T00:00:00","end":"2026-10-30T00:00:00","days":12,"is_phase":false},{"num":"2.5","name":"Тест ба Go-Live","responsible":"Бизнес хариуцач","support":"Технологи хариуцач","description":"Бүрэн тест хийж, дэлгүүрийг нээх.","progress":0.0,"start":"2026-10-25T00:00:00","end":"2026-11-01T00:00:00","days":5,"is_phase":false},{"num":"3","name":"Үе шат 3: B2B бөөний шийдэл","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"3.1","name":"Бөөний B2B шаардлага","responsible":"Бизнес хариуцач","support":"","description":"Бөөний худалдаачдад зориулсан тусдаа шаардлага тодорхойлох.","progress":0.0,"start":"2026-11-01T00:00:00","end":"2026-11-10T00:00:00","days":7,"is_phase":false},{"num":"3.2","name":"B2B нэвтрүүлэлт","responsible":"Технологи хариуцач","support":"","description":"B2B порталыг гурилын бөөний худалдаанд тохируулж нэвтрүүлэх.","progress":0.0,"start":"2026-11-10T00:00:00","end":"2026-11-25T00:00:00","days":12,"is_phase":false}]}]}</script>
+<script id="dashboardData" type="application/json">{"companies":[{"id":"TBN","name":"Таван Богд Нура ХХК","sector":"Ухаалаг төхөөрөмжийн худалдаа","status":"Идэвхтэй","tasks":[{"num":"1","name":"Үе шат 1: Дотоодын төлбөрийн системийн судалгаа, хөгжүүлэлт","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true,"issue":null,"issue_owner":null},{"num":"1.1","name":"Шийдлийн судалгаа, шинжилгээ","responsible":"Б. Гантулга, Б. Золбоо, Г. Ану","support":"Б. Эрдэнэ, М.Бат-Эрдэнэ","description":"Shopify-ийн стандарт checkout болон тусдаа checkout хуудас гэсэн 2 шийдлийг судалж, тест хийсэн.","progress":1.0,"start":"2026-04-23T00:00:00","end":"2026-05-06T00:00:00","days":10,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.2","name":"Шийдлийн сонголт боловсруулж, хороогоор батлуулах","responsible":"Г. Ану","support":"Б. Эрдэнэ, М.Бат-Эрдэнэ","description":"Тусдаа checkout хуудсыг сонгож, удирдлагаар батлуулсан. Shopify шимтгэлгүй, дотоодын банкуудтай уян хатан.","progress":1.0,"start":"2026-05-07T00:00:00","end":"2026-05-07T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.3","name":"Төлбөрийн системийн back-end хөгжүүлэлт","responsible":"Б. Гантулга","support":"Г. Ану","description":"Дотоодын төлбөрийн системийн back-end logic, API болон QPay холболтын хөгжүүлэлтийг хийж, Shopify checkout flow-тэй уялдуулах","progress":1.0,"start":"2026-05-01T00:00:00","end":"2026-05-12T00:00:00","days":8,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.4","name":"Checkout хуудас хөгжүүлэлтийн UI/UX дизайн гаргах","responsible":"Б. Энх-Амар","support":"Г. Ану, Б. Гантулга","description":"Дотоодын төлбөрийн системийн шийдэл бүхий B2C checkout хуудасны ерөнхий дизайн layout гаргах","progress":1.0,"start":"2026-05-05T00:00:00","end":"2026-05-06T00:00:00","days":2,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.5","name":"Checkout хуудасны front-end хөгжүүлэлт ","responsible":"Б. Золбоо","support":"Б. Гантулга, Б. Энх-Амар","description":"Тусдаа checkout хуудасны front-end хөгжүүлэлтийг хийх","progress":1.0,"start":"2026-05-11T00:00:00","end":"2026-05-11T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.6","name":"Checkout хуудасны сервэр нээлгэх","responsible":"Б. Золбоо","support":"Г. Ану, Дэд бүтцийн алба","description":"Checkout хуудас байршуулах зориулалттай сервэр орчны ерөнхий ажиллагааг тодорхойлж, сервер нээлгэн, deployment болон хандалтын тохиргоог хийх","progress":1.0,"start":"2026-05-12T00:00:00","end":"2026-05-12T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.7","name":"Checkout хуудасны домэйн авах, тохиргоо хийх","responsible":"Б. Золбоо","support":"Б. Гантулга","description":"Checkout хуудасны domain болон SSL тохиргоог хийж, production орчинд холбох","progress":1.0,"start":"2026-05-13T00:00:00","end":"2026-05-13T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.8","name":"Checkout хуудасны ерөнхий ажиллагаа тест","responsible":"Б. Мөнхтуул","support":"Б. Золбоо","description":"Checkout flow, form validation, responsive байдал болон хэрэглэгчийн ерөнхий ажиллагааны тест хийх","progress":1.0,"start":"2026-05-12T00:00:00","end":"2026-05-12T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.9","name":"QPay credentials авах- дэмжлэг","responsible":"Б. Баярням","support":"Г. Ану","description":"Таван Богд Нура ХХК QPay-д мерчантаар бүртгүүлсэний дагуу холбогдох credentials-г авч холболтыг хийлгэх","progress":0.3,"start":"2026-05-15T00:00:00","end":"2026-05-25T00:00:00","days":7,"is_phase":false,"issue":"QPay-ийн гэрээ хийгдэж, merchant бүртгэл үүсгэх ажил хүлээгдэж байна. Шимтгэлийг 1%-аас 0.7% болгон бууруулах ажлыг борлуулалтын баг хариуцан явуулж байна.","issue_owner":"Борлуулалтын баг"},{"num":"1.10","name":"QPay холболт тест хийх","responsible":"Б. Мөнхтуул","support":"Б. Гантулга","description":"QPay төлбөр үүсэх, callback хүлээн авах, гүйлгээний төлөв шинэчлэгдэх процессуудыг тестлэх","progress":0.0,"start":"2026-05-21T00:00:00","end":"2026-05-22T00:00:00","days":2,"is_phase":false,"issue":"QPay credentials хүлээгдэж байгаа тул тест хийх боломжгүй, өмнөх алхмаас хамааралтай.","issue_owner":"Борлуулалтын баг (QPay credentials)"},{"num":"1.11","name":"Нэвтрүүлэлтийн дараах төлбөрийн систем үндсэн тест","responsible":"Б. Мөнхтуул","support":"Б. Гантулга","description":"Production орчинд төлбөрийн системийн үндсэн урсгал, гүйлгээ амжилттай бүртгэгдэх болон алдааны нөхцөлүүдийг шалгаж тест хийх","progress":0.7,"start":"2026-05-15T00:00:00","end":"2026-05-28T00:00:00","days":10,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2","name":"Үе шат 2: Shopify нэвтрүүлэлт - Ухаалаг төхөөрөмжийн худалдаа","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true,"issue":null,"issue_owner":null},{"num":"2.1","name":"Бүтээгдэхүүний дата бэлтгэх","responsible":"Борлуулалтын баг","support":"Г. Ану","description":"Бүтээгдэхүүний нэр, тайлбар, зураг, үнэ, ангилал, контентын мэдээллийг бэлтгэж өгнө.","progress":0.3,"start":"2026-05-12T00:00:00","end":"2026-05-20T00:00:00","days":7,"is_phase":false,"issue":"Зөвхөн Xerox брэнд болон лицензтэй холбоотой дата ирсэн. Lenovo брэндийн бараа, үнийн мэдээлэл vendor-с ирээгүй. Бүтээгдэхүүний зургууд хэсэгчлэн ирсэн.","issue_owner":"Борлуулалтын баг (Lenovo vendor)"},{"num":"2.2","name":"Вэбсайтын контент, дата бэлтгэх","responsible":"Маркетингийн баг","support":"Г. Ану","description":"Вэбсайтад орох контент, дата мэдээллийг нэгтгэн явуулах","progress":0.3,"start":"2026-05-13T00:00:00","end":"2026-05-21T00:00:00","days":null,"is_phase":false,"issue":"Нүүр хуудсанд байрлуулах контентууд борлуулалтын багаас ирээгүй байна.","issue_owner":"Борлуулалтын баг"},{"num":"2.3","name":"Theme худалдан авах, customize хийх","responsible":"Борлуулалт, маркетингийн баг","support":"Г. Ану","description":"https://themes.shopify.com/themes/futurer/presets/basser","progress":0.1,"start":"2026-05-12T00:00:00","end":"2026-05-20T00:00:00","days":7,"is_phase":false,"issue":"Shopify theme-ийн худалдан авалт одоогоор хийгдээгүй байна. Борлуулалтын баг хариуцан ажиллаж байгаа.","issue_owner":"Борлуулалтын баг"},{"num":"2.4","name":"Shopify дэлгүүр advanced эрх дээр худалдан авч, үүсгэх","responsible":"Б. Золбоо","support":"Г. Ану","description":"Shopify Advanced дээр дэлгүүр үүсгэх, theme суулгах, брэндийн өнгө, логод тохируулах.","progress":1.0,"start":"2026-05-07T00:00:00","end":"2026-05-07T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.5","name":"Домэйн тохируулах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Компанийн домэйн холбох, SSL идэвхжүүлэх","progress":0.0,"start":"2026-05-25T00:00:00","end":"2026-05-25T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.6","name":"Бүтээгдэхүүний мастер датаг янзалж, импорт хийх","responsible":"Б. Гантулга","support":"Борлуулалтын баг","description":"Бүтээгдэхүүний дата, зураг, тайлбар, үнэ, хувилбаруудыг Shopify дээр оруулах.","progress":0.7,"start":"2026-05-20T00:00:00","end":"2026-05-25T00:00:00","days":4,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.7","name":"Бүтээгдэхүүнийг ангилах, collection-д хуваарилах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Барааны ангилал, цэсний бүтэц, коллекцийг Shopify дээр тохируулах.","progress":1.0,"start":"2026-05-20T00:00:00","end":"2026-05-25T00:00:00","days":4,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.8","name":"ERP интеграцтай холбоотой шаардлага боловсруулах","responsible":"Г. Ану","support":"Б. Золбоо, Б. Гантулга","description":"Shopify болон Odoo ERP v19 системийн интеграцтай холбоотой хөгжүүлэлтийн ажлын шаардлагыг тодорхойлж, хөгжүүлэлтийн даалгавар боловсруулж хүргүүлэх","progress":1.0,"start":"2026-05-19T00:00:00","end":"2026-05-19T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.9","name":"ERP интеграц- Үлдэгдэл","responsible":"Б. Золбоо","support":"Г. Ану","description":"ERP-ийн бодит үлдэгдлийг Shopify-д шинэчлэх хоёр чиглэлт синхрон хөгжүүлэлт.","progress":0.3,"start":"2026-05-15T00:00:00","end":"2026-05-28T00:00:00","days":10,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.10","name":"ERP интеграц- Захиалга","responsible":"Б. Золбоо","support":"Г. Ану","description":"Shopify захиалга ERP-д автоматаар үүсгэх, харилцагч таних, төлөв удирдах хөгжүүлэлт.","progress":0.2,"start":"2026-05-18T00:00:00","end":"2026-05-30T00:00:00","days":10,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.11","name":"ERP интеграц- Хүргэлт","responsible":"Б. Золбоо","support":"Г. Ану","description":"Хүргэлтийн төлвийг ERP-аас Shopify руу шинэчлэх хөгжүүлэлт.","progress":0.1,"start":"2026-05-20T00:00:00","end":"2026-05-30T00:00:00","days":8,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.12","name":"Checkout хуудсыг Shopify дэлгүүрт холбох, апп суурилуулах","responsible":"Б. Гантулга","support":"Г. Ану","description":"1-р үе шатанд хөгжүүлсэн checkout хуудсыг Shopify дэлгүүрт холбох, QPay идэвхжүүлэх.","progress":1.0,"start":"2026-05-25T00:00:00","end":"2026-05-28T00:00:00","days":4,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.13","name":"Бүрэн тест","responsible":"Б. Мөнхтуул","support":"Хөгжүүлэгчид","description":"Захиалга, төлбөр, үлдэгдэл, хүргэлт, ERP синхрон, аюулгүй байдлын бүрэн тест.","progress":0.0,"start":"2026-05-28T00:00:00","end":"2026-05-31T00:00:00","days":2,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.14","name":"Privacy Policy байршуулах","responsible":"Б. Золбоо","support":"Г. Ану","description":"Нууцлалын бодлого хуудсыг Shopify дэлгүүрт байршуулах.","progress":0.0,"start":"2026-05-25T00:00:00","end":"2026-05-28T00:00:00","days":4,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.15","name":"Дэлгүүр нээх (Go-Live)","responsible":"Б. Гантулга","support":"Г. Ану","description":"Бүх тест амжилттай дууссаны дараа дэлгүүрийг нийтэд нээнэ.","progress":0.0,"start":"2026-06-01T00:00:00","end":"2026-06-01T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.16","name":"Тогтворжуулалт, Shopify ашиглалтын сургалт орох","responsible":"Г. Ану","support":"Хөгжүүлэгчид","description":"Нээсний дараах эхний 2 долоо хоногт алдаа засах, гүйцэтгэлийн хяналт.","progress":0.0,"start":"2026-06-01T00:00:00","end":"2026-06-15T00:00:00","days":11,"is_phase":false,"issue":null,"issue_owner":null},{"num":"3","name":"Үе шат 3: B2B байгууллагын худалдааны шийдэл","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true,"issue":null,"issue_owner":null},{"num":"3.1","name":"B2B шаардлага тодорхойлох","responsible":"Г. Ану","support":"Б. Гантулга","description":"Байгууллагын худалдан авагчдын хэрэгцээ, бөөний үнийн бодлого, нэхэмжлэхийн процессыг тодорхойлох.","progress":1.0,"start":"2026-05-15T00:00:00","end":"2026-05-15T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null},{"num":"3.2","name":"B2B login хуудас UI/UX дизайн гаргах","responsible":"Б. Энх-Амар","support":"Г. Ану, Б. Гантулга","description":"Байгууллагууд тусдаа нэвтэрч бөөний худалдан авалтын захиалга үүсгэх хуудасны дизайн гаргах","progress":0.5,"start":"2026-06-01T00:00:00","end":"2026-06-05T00:00:00","days":5,"is_phase":false,"issue":null,"issue_owner":null},{"num":"3.3","name":"B2B портал хөгжүүлэлт","responsible":"Б. Гантулга","support":"Г. Ану","description":"Нэвтрэлт, бөөний үнэ, сагс, захиалга илгээх, нэхэмжлэхээр төлбөр функцүүдийг хөгжүүлэх.","progress":0.5,"start":"2026-05-19T00:00:00","end":"2026-06-15T00:00:00","days":20,"is_phase":false,"issue":null,"issue_owner":null},{"num":"3.4","name":"B2B ERP интеграц","responsible":"Б. Гантулга","support":"ERP хөгжүүлэлтийн баг","description":"B2B захиалга ERP-д автоматаар үүсэх, нэхэмжлэх үүсэх, төлбөрийн төлөв хянах интеграц.","progress":0.0,"start":"2026-06-05T00:00:00","end":"2026-06-12T00:00:00","days":6,"is_phase":false,"issue":null,"issue_owner":null},{"num":"3.5","name":"B2B бүртгэлийн хуудасны тест","responsible":"Б. Мөнхтуул","support":"Б. Гантулга","description":"Байгууллагын хэрэглэгчидтэй UAT тест, нэхэмжлэхийн урсгал шалгах.","progress":0.0,"start":"2026-06-10T00:00:00","end":"2026-06-13T00:00:00","days":3,"is_phase":false,"issue":null,"issue_owner":null},{"num":"3.6","name":"B2B портал нэвтрүүлэх","responsible":"Б. Гантулга","support":"Г. Ану","description":"Тест амжилттай дууссаны дараа B2B порталыг байгууллагын хэрэглэгчдэд нээнэ.","progress":0.0,"start":"2026-06-15T00:00:00","end":"2026-06-15T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null}]},{"id":"TBI","name":"Таван Богд Интернэйшнл ХХК","sector":"Дарсны брэнд - Шингэн хүнсний худалдаа","status":"Эхэлсэн","tasks":[{"num":"1","name":"Үе шат 1: TBI талаас гүйцэтгэх ажлууд","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true,"issue":null,"issue_owner":null},{"num":"1.1","name":"Shopify Advanced дээр админ эрх тохируулах","responsible":"Систем админ М. Нарангарав","support":"Г. Ану","description":"Shopify Advanced эрхийг эхний 3 сарын 1 ам.долларын хөнгөлөлттэй авч дэлгүүрийг нээх","progress":1.0,"start":"2026-05-07T00:00:00","end":"2026-05-07T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.2","name":"Shopify Plus эрхийн тохиргоог авах","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"Shopify талтай холбогдож компанийн санхүүгийн тайлангаа явуулах, 1 жилийн гэрээ хийх ","progress":0.5,"start":"2026-04-29T00:00:00","end":"2026-05-20T00:00:00","days":null,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.3","name":"Бүтээгдэхүүн үүсгэх","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"Бүтээгдэхүүний мастер датаг оруулах (SKU, зураг, тайлбар г.м мэдээлэл)","progress":0.5,"start":"2026-07-15T00:00:00","end":"2026-07-30T00:00:00","days":12,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.4","name":"Theme худалдан авах, customize хийх","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"https://themes.shopify.com/themes/vincent/presets/oakland","progress":0.2,"start":"2026-05-13T00:00:00","end":"2026-05-14T00:00:00","days":null,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.5","name":"Загвар (theme) сонгох, publish хийх, үндсэн хуудас тохируулах ","responsible":"Маркетингийн албаны дарга Б. Ганхүсэл","support":"Бизнес хариуцагч","description":"Худалдан авсан theme-тэй холбоотой тохиргоог хийх","progress":0.8,"start":"2026-05-15T00:00:00","end":"2026-05-29T00:00:00","days":null,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.6","name":"Домэйн, SSL тохиргоо","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"Вэбсайтын домэйн холболт хийх, DNS тохиргоо болон SSL сертификатыг идэвхжүүлж аюулгүй холболтыг хангах","progress":1.0,"start":"2026-05-14T00:00:00","end":"2026-05-15T00:00:00","days":null,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.7","name":"Оч 7.7 ERP технологийн боломжууд тодорхойлох, холболт дээр мэдээлэл өгөх, нэмэлт хөгжүүлэлт шаардлагатай эсэх","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"Нэвтрүүлэлтийн багт боломжит холболтын талаар мэдээлэл авах, шаардлагатай бол ERP хариуцагч талаар нэмэлт хөгжүүлэлт хийлгэх","progress":0.0,"start":"2026-05-07T00:00:00","end":"2026-06-30T00:00:00","days":null,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2","name":"Үе шат 2: Shopify нэвтрүүлэлт","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true,"issue":null,"issue_owner":null},{"num":"2.1","name":"Вэбсайтын тохиргоо шалгах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Вэбсайтын үндсэн тохиргоо, контент, navigation болон publish төлөвийг шалгаж баталгаажуулах\n","progress":0.0,"start":"2026-06-19T00:00:00","end":"2026-06-30T00:00:00","days":8,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.2","name":"Бүтээгдэхүүний дата тулгах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Бүтээгдэхүүний мастер дата, ангилал, үнэ, зураг болон бусад шаардлагатай мэдээллийг системд тулгаж шалгах","progress":0.0,"start":"2026-06-20T00:00:00","end":"2026-07-01T00:00:00","days":8,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.3","name":"Төлбөрийн системийн апп суулгах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Дотоодын төлбөрийн системийн апп суулгаж, Shopify checkout-той холбон үндсэн тохиргоог хийх","progress":0.0,"start":"2026-06-21T00:00:00","end":"2026-07-02T00:00:00","days":null,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.4","name":"ERP интеграц","responsible":"Б. Золбоо","support":"Г. Ану","description":"OdooERP интеграц нэвтрүүлэх.","progress":0.0,"start":"2026-06-22T00:00:00","end":"2026-07-03T00:00:00","days":10,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.5","name":"Тест ба Go-Live","responsible":"Б. Гантулга, Б. Золбоо","support":"Технологи хариуцагч","description":"Бүрэн тест хийж, дэлгүүрийг нээх.","progress":0.0,"start":"2026-06-23T00:00:00","end":"2026-07-04T00:00:00","days":9,"is_phase":false,"issue":null,"issue_owner":null},{"num":"3","name":"Үе шат 3: B2B шийдэл","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true,"issue":null,"issue_owner":null},{"num":"3.1","name":"B2B шаардлага","responsible":"Бизнес хариуцагч","support":"","description":"B2B байгууллагын худалдааны шаардлага тодорхойлох.","progress":0.5,"start":"2026-05-07T00:00:00","end":"2026-05-07T00:00:00","days":1,"is_phase":false,"issue":null,"issue_owner":null},{"num":"3.2","name":"B2B нэвтрүүлэлт","responsible":"Технологи хариуцагч","support":"","description":"Нура дээр хэрэгжсэн B2B порталыг тохируулж нэвтрүүлэх.","progress":0.0,"start":"2026-09-10T00:00:00","end":"2026-09-20T00:00:00","days":7,"is_phase":false,"issue":null,"issue_owner":null}]},{"id":"UBF","name":"Улаанбаатар Гурил ХХК","sector":"Мон Бийф - Гурил, гурилан бүтээгдэхүүн","status":"Эхэлсэн","tasks":[{"num":"1","name":"Үе шат 1: Бэлтгэл судалгаа","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true,"issue":null,"issue_owner":null},{"num":"1.1","name":"Бүтээгдэхүүний цахим худалдааны загвар","responsible":"Бизнес хариуцач","support":"Борлуулалт","description":"Хүнсний барааны цахим худалдааны загвар, хүргэлтийн зохион байгуулалт судлах.","progress":0.0,"start":"2026-09-01T00:00:00","end":"2026-09-15T00:00:00","days":11,"is_phase":false,"issue":null,"issue_owner":null},{"num":"1.2","name":"B2B бөөний сувгийн нөхцөл","responsible":"Бизнес хариуцач","support":"","description":"Бөөний худалдаачдын одоогийн харилцааг цахим хэлбэрт шилжүүлэх судалгаа.","progress":0.0,"start":"2026-09-15T00:00:00","end":"2026-09-30T00:00:00","days":12,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2","name":"Үе шат 2: Shopify нэвтрүүлэлт","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true,"issue":null,"issue_owner":null},{"num":"2.1","name":"Дэлгүүр үүсгэх","responsible":"Технологи хариуцач","support":"","description":"Shopify дэлгүүр үүсгэх, theme, домэйн тохируулах.","progress":1.0,"start":"2026-05-06T00:00:00","end":"2026-05-07T00:00:00","days":2,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.2","name":"Бүтээгдэхүүний дата","responsible":"Борлуулалт","support":"","description":"Гурил, гурилан бүтээгдэхүүний дата бэлтгэх.","progress":0.0,"start":"2026-10-01T00:00:00","end":"2026-10-15T00:00:00","days":11,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.3","name":"ERP интеграц /Odoo ERP15/","responsible":"Технологи хариуцач","support":"","description":"OdooERP интеграц нэвтрүүлэх.","progress":0.0,"start":"2026-10-10T00:00:00","end":"2026-10-25T00:00:00","days":10,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.4","name":"Хүргэлтийн зохион байгуулалт","responsible":"Бизнес хариуцач","support":"","description":"Хүнсний барааны хүргэлтийн логистикийг тохируулах.","progress":0.0,"start":"2026-10-15T00:00:00","end":"2026-10-30T00:00:00","days":12,"is_phase":false,"issue":null,"issue_owner":null},{"num":"2.5","name":"Тест ба Go-Live","responsible":"Бизнес хариуцач","support":"Технологи хариуцач","description":"Бүрэн тест хийж, дэлгүүрийг нээх.","progress":0.0,"start":"2026-10-25T00:00:00","end":"2026-11-01T00:00:00","days":5,"is_phase":false,"issue":null,"issue_owner":null},{"num":"3","name":"Үе шат 3: B2B бөөний шийдэл","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true,"issue":null,"issue_owner":null},{"num":"3.1","name":"Бөөний B2B шаардлага","responsible":"Бизнес хариуцач","support":"","description":"Бөөний худалдаачдад зориулсан тусдаа шаардлага тодорхойлох.","progress":0.0,"start":"2026-11-01T00:00:00","end":"2026-11-10T00:00:00","days":7,"is_phase":false,"issue":null,"issue_owner":null},{"num":"3.2","name":"B2B нэвтрүүлэлт","responsible":"Технологи хариуцач","support":"","description":"B2B порталыг гурилын бөөний худалдаанд тохируулж нэвтрүүлэх.","progress":0.0,"start":"2026-11-10T00:00:00","end":"2026-11-25T00:00:00","days":12,"is_phase":false,"issue":null,"issue_owner":null}]}]}</script>
 
 <script>
 // === LOAD DATA ===
 const RAW_DATA = JSON.parse(document.getElementById('dashboardData').textContent);
-const STORAGE_KEY = 'tbg_shopify_dashboard_v1';
+const STORAGE_KEY = 'tbg_shopify_dashboard_v2';
 
 let state = loadState();
 let activeCompanyId = state.companies[0].id;
@@ -1269,6 +1461,7 @@ function renderCompanyCards() {
     const status = statusFor(c);
     const taskTotal = calcCompanyTaskCount(c);
     const taskDone = calcCompletedTaskCount(c);
+    const issueCount = c.tasks.filter(t => !t.is_phase && t.issue).length;
     const phases = [1, 2, 3].map(n => ({
       n,
       pct: calcPhaseProgress(c, n),
@@ -1282,6 +1475,7 @@ function renderCompanyCards() {
             <div class="company-id">${c.id} · ${String(i+1).padStart(2,'0')}</div>
             <div class="company-name">${c.name}</div>
             <div class="company-sector">${c.sector}</div>
+            ${issueCount > 0 ? `<div class="issue-indicator">${issueCount} тулгарч буй асуудал</div>` : ''}
           </div>
           <div class="status-pill ${status.class}"><span class="dot-s"></span>${status.label}</div>
         </div>
@@ -1373,6 +1567,7 @@ function renderTaskPanel() {
   document.getElementById('taskCount').textContent = `${total} үүрэг даалгавар`;
 
   const phases = company.tasks.filter(t => t.is_phase);
+  const issueTasks = company.tasks.filter(t => !t.is_phase && t.issue);
 
   document.getElementById('taskPanel').innerHTML = `
     <div class="task-panel-head">
@@ -1385,8 +1580,40 @@ function renderTaskPanel() {
         <div class="panel-stat"><div class="v" style="color:var(--green)">${done}</div><div class="l">Дууссан</div></div>
         <div class="panel-stat"><div class="v" style="color:var(--gold)">${inProgress}</div><div class="l">Хийгдэж байгаа</div></div>
         <div class="panel-stat"><div class="v muted">${notStarted}</div><div class="l">Эхлээгүй</div></div>
+        ${issueTasks.length > 0 ? `<div class="panel-stat"><div class="v" style="color:var(--red)">${issueTasks.length}</div><div class="l" style="color:var(--red)">Асуудалтай</div></div>` : ''}
       </div>
     </div>
+
+    ${issueTasks.length > 0 ? `
+      <div class="issues-panel">
+        <div class="issues-panel-head">
+          <div class="issues-panel-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>Тулгарч буй асуудлууд</span>
+          </div>
+          <div class="issues-count">${issueTasks.length} даалгавар</div>
+        </div>
+        <div class="issues-list">
+          ${issueTasks.map(t => `
+            <div class="issue-item">
+              <div class="issue-item-num">${t.num}</div>
+              <div class="issue-item-content">
+                <div class="issue-item-task">${t.name}</div>
+                <div class="issue-item-desc">${t.issue}</div>
+              </div>
+              <div class="issue-item-owner">
+                <div class="owner-label">Хариуцагч</div>
+                <span class="owner-value">${t.issue_owner || t.responsible || '—'}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
 
     <div class="edit-controls">
       <div class="edit-notice">
@@ -1426,13 +1653,22 @@ function renderTaskRow(task, companyId) {
   const pctClass = cls === 'complete' ? 'complete-pct' : cls === 'high' ? 'high-pct' : cls === 'mid' ? 'mid-pct' : cls === 'low' ? 'low-pct' : 'zero-pct';
   const barColorVar = cls === 'complete' ? 'var(--green)' : cls === 'high' ? 'var(--accent)' : cls === 'mid' ? 'var(--gold)' : cls === 'low' ? 'var(--red)' : 'var(--ink-mute)';
   const taskId = `${companyId}-${String(task.num).replace('.', '_')}`;
+  const hasIssue = !!task.issue;
 
   return `
-    <div class="task-row" data-task-id="${taskId}">
+    <div class="task-row ${hasIssue ? 'has-issue' : ''}" data-task-id="${taskId}">
       <div class="task-num">${task.num}</div>
       <div class="task-name-cell">
+        ${hasIssue ? `<div class="issue-badge">Тулгарч буй асуудал</div>` : ''}
         <div class="task-name">${task.name}</div>
         ${task.description ? `<div class="task-desc">${task.description}</div>` : ''}
+        ${hasIssue ? `
+          <div class="task-issue-block">
+            <strong>⚠ Одоогийн нөхцөл байдал</strong>
+            ${task.issue}
+            ${task.issue_owner ? `<div><span class="issue-owner">Хариуцагч: ${task.issue_owner}</span></div>` : ''}
+          </div>
+        ` : ''}
       </div>
       <div class="task-resp">
         <span class="resp-label">Хариуцах</span>

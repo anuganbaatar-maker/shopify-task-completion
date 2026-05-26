@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Таван Богд Групп · Shopify нэвтрүүлэлтийн хяналтын самбар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2eb;
+  --bg-card: #ffffff;
+  --bg-soft: #efece4;
+  --ink: #1a1d1c;
+  --ink-soft: #4a4d4c;
+  --ink-mute: #8b8e8c;
+  --line: #d9d4c5;
+  --line-soft: #e8e4d8;
+  --accent: #0a4d44;
+  --accent-light: #1d6a5f;
+  --accent-bg: #d8e4e1;
+  --gold: #b8893a;
+  --gold-bg: #f0e4c8;
+  --red: #8b2a1f;
+  --red-bg: #f0d8d2;
+  --amber: #c47d1a;
+  --amber-bg: #f5e6c8;
+  --green: #2d6a3a;
+  --green-bg: #d4e6d8;
+  --shadow-sm: 0 1px 2px rgba(20,20,20,.04), 0 1px 1px rgba(20,20,20,.03);
+  --shadow-md: 0 4px 12px rgba(20,20,20,.06), 0 2px 4px rgba(20,20,20,.04);
+  --shadow-lg: 0 20px 40px -10px rgba(10,77,68,.15), 0 8px 16px -4px rgba(20,20,20,.06);
+  --serif: 'Fraunces', 'Georgia', serif;
+  --sans: 'Manrope', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'Menlo', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 15px;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(10,77,68,0.04) 0%, transparent 40%),
+    radial-gradient(circle at 80% 90%, rgba(184,137,58,0.05) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+/* === HEADER === */
+.topbar {
+  background: var(--ink);
+  color: #f5f2eb;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.topbar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+}
+.brand-text {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e8e2d0;
+}
+.topbar-meta {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  font-size: 12px;
+  color: #a8a5a0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.topbar-meta .dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  margin-right: 6px;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* === HERO === */
+.hero {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 64px 32px 32px;
+  position: relative;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 1.5px;
+  background: var(--accent);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 900px;
+  margin-bottom: 20px;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent);
+}
+.hero-sub {
+  font-size: 17px;
+  color: var(--ink-soft);
+  max-width: 720px;
+  line-height: 1.6;
+}
+.hero-actions {
+  margin-top: 32px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  border-radius: 2px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  background: transparent;
+  color: var(--ink);
+}
+.btn-primary {
+  background: var(--accent);
+  color: #f5f2eb;
+  border-color: var(--accent);
+}
+.btn-primary:hover {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.btn-ghost {
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+.btn-ghost:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--bg-soft);
+}
+.btn.is-active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+/* === KPI ROW === */
+.kpi-row {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px 32px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 20px;
+}
+.kpi {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 28px;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 14px;
+}
+.kpi-value {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 52px;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.kpi-value .unit {
+  font-size: 22px;
+  color: var(--ink-mute);
+  font-weight: 300;
+}
+.kpi-meta {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kpi-bar-mini {
+  height: 4px;
+  background: var(--line-soft);
+  border-radius: 2px;
+  margin-top: 18px;
+  overflow: hidden;
+}
+.kpi-bar-mini-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(.2,.7,.2,1);
+}
+.kpi.is-primary {
+  background: var(--ink);
+  color: #f5f2eb;
+  border-color: var(--ink);
+}
+.kpi.is-primary .kpi-label { color: var(--gold); }
+.kpi.is-primary .kpi-value { color: #f5f2eb; }
+.kpi.is-primary .kpi-meta { color: #c8c4ba; }
+.kpi.is-primary .kpi-bar-mini { background: rgba(255,255,255,0.1); }
+.kpi.is-primary .kpi-bar-mini-fill {
+  background: linear-gradient(90deg, var(--gold) 0%, #e0b462 100%);
+}
+.kpi-art {
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  font-family: var(--serif);
+  font-size: 140px;
+  font-weight: 200;
+  color: var(--line-soft);
+  line-height: 1;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.kpi.is-primary .kpi-art { color: rgba(184,137,58,0.12); }
+
+/* === SECTION TITLE === */
+.section-head {
+  max-width: 1400px;
+  margin: 56px auto 24px;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.section-head h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.section-head .section-sub {
+  font-size: 13px;
+  color: var(--ink-mute);
+  letter-spacing: 0.02em;
+}
+
+/* === COMPANY GRID === */
+.company-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.company-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.company-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.company-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--ink-mute);
+  transition: background 0.25s ease;
+}
+.company-card[data-id="TBN"]::before { background: var(--accent); }
+.company-card[data-id="TBI"]::before { background: var(--gold); }
+.company-card[data-id="UBF"]::before { background: var(--red); }
+
+.company-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.company-id {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.company-name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.company-sector {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.status-pill.active { background: var(--green-bg); color: var(--green); }
+.status-pill.started { background: var(--amber-bg); color: var(--amber); }
+.status-pill.planning { background: var(--line-soft); color: var(--ink-soft); }
+.status-pill .dot-s {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.overall-block {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.overall-num {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 64px;
+  line-height: 0.9;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+}
+.overall-num .pct { font-size: 28px; color: var(--ink-mute); margin-left: 2px; }
+.overall-label-block {
+  flex: 1;
+  font-size: 12px;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.overall-label-block .count {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-top: 6px;
+  font-weight: 400;
+}
+
+.phase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.phase-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.phase-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.phase-name {
+  color: var(--ink);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.phase-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-mute);
+  padding: 2px 6px;
+  background: var(--bg-soft);
+  border-radius: 2px;
+}
+.phase-pct {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.bar {
+  height: 6px;
+  background: var(--line-soft);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(.2,.7,.2,1);
+  position: relative;
+}
+.bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 12px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3));
+}
+.bar-fill.complete { background: var(--green); }
+.bar-fill.high { background: var(--accent); }
+.bar-fill.mid { background: var(--gold); }
+.bar-fill.low { background: var(--red); }
+.bar-fill.zero { background: var(--ink-mute); }
+
+.company-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-top: 4px;
+}
+.company-cta .arr {
+  transition: transform 0.2s ease;
+}
+.company-card:hover .arr { transform: translateX(4px); }
+
+/* === COMPARISON CHART === */
+.compare-section {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.compare-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 36px;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 48px;
+  align-items: center;
+}
+.compare-legend {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+.compare-legend strong {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--ink);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  display: block;
+  margin-bottom: 12px;
+}
+.compare-legend ul {
+  list-style: none;
+  margin-top: 16px;
+}
+.compare-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.legend-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.bars-grouped {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.bar-group-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.bar-group-label {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.bar-group-label small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+.bar-group-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bar-group-bar {
+  display: grid;
+  grid-template-columns: 1fr 56px;
+  gap: 12px;
+  align-items: center;
+}
+.bar-grp-track {
+  height: 22px;
+  background: var(--bg-soft);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.bar-grp-fill {
+  height: 100%;
+  transition: width 1s cubic-bezier(.2,.7,.2,1);
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  color: white;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+.bar-grp-fill.tbn { background: var(--accent); }
+.bar-grp-fill.tbi { background: var(--gold); }
+.bar-grp-fill.ubf { background: var(--red); }
+.bar-grp-pct {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 500;
+  text-align: right;
+}
+
+/* === TASK DETAIL VIEW === */
+.detail-section {
+  max-width: 1400px;
+  margin: 56px auto 80px;
+  padding: 0 32px;
+}
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0;
+  gap: 0;
+}
+.tab {
+  padding: 14px 24px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ink-mute);
+  cursor: pointer;
+  border: none;
+  background: none;
+  position: relative;
+  transition: color 0.18s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tab:hover { color: var(--ink); }
+.tab.is-active {
+  color: var(--ink);
+}
+.tab.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+}
+.tab .tab-id {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  background: var(--bg-soft);
+  border-radius: 2px;
+  color: var(--ink-mute);
+}
+.tab.is-active .tab-id { background: var(--accent); color: white; }
+
+.task-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  padding: 32px;
+}
+.task-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.panel-title {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+.panel-sub {
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.panel-stats {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.panel-stat .v {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1;
+}
+.panel-stat .v.muted { color: var(--ink-mute); }
+.panel-stat .l {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+  margin-top: 6px;
+}
+
+.phase-section {
+  margin-top: 24px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 24px;
+}
+.phase-section:first-of-type { border-top: none; padding-top: 0; }
+.phase-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 16px 20px;
+  background: var(--bg-soft);
+  border-radius: 4px;
+  border-left: 3px solid var(--accent);
+}
+.phase-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.phase-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: var(--ink);
+  color: var(--gold);
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+.phase-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--ink);
+}
+.phase-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.phase-progress-num {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+}
+.phase-mini-bar {
+  width: 120px;
+  height: 6px;
+  background: var(--line-soft);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.phase-mini-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.6s cubic-bezier(.2,.7,.2,1);
+}
+
+.task-row {
+  display: grid;
+  grid-template-columns: 50px 1.6fr 170px 90px 200px;
+  gap: 16px;
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--line-soft);
+  align-items: center;
+  font-size: 13px;
+  transition: background 0.15s ease;
+}
+.task-row:hover { background: var(--bg-soft); }
+.task-row:last-child { border-bottom: none; }
+
+.task-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-mute);
+  background: var(--bg-soft);
+  padding: 4px 8px;
+  border-radius: 2px;
+  display: inline-block;
+  text-align: center;
+}
+.task-name {
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.task-desc {
+  font-size: 12px;
+  color: var(--ink-mute);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.task-resp {
+  font-size: 12px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+.task-resp .resp-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-mute);
+  display: block;
+  margin-bottom: 2px;
+}
+.task-dates {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.task-progress-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.task-prog-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+.task-bar {
+  height: 6px;
+  background: var(--line-soft);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.task-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.25s ease;
+}
+.task-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  width: 100%;
+  height: 6px;
+  background: var(--line-soft);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+  margin: 0;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  background: transparent;
+  border-radius: 3px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: grab;
+  border: 3px solid white;
+  box-shadow: 0 1px 4px rgba(10,77,68,0.4);
+  margin-top: -6px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 8px rgba(10,77,68,0.5);
+}
+input[type="range"]::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.25);
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  background: var(--line-soft);
+  border-radius: 3px;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: grab;
+  border: 3px solid white;
+  box-shadow: 0 1px 4px rgba(10,77,68,0.4);
+}
+.slider-val {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--ink);
+  min-width: 46px;
+  text-align: right;
+  padding: 4px 8px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.complete-pct { color: var(--green); }
+.high-pct { color: var(--accent); }
+.mid-pct { color: var(--gold); }
+.low-pct { color: var(--red); }
+.zero-pct { color: var(--ink-mute); }
+
+.edit-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  background: linear-gradient(90deg, var(--accent-bg) 0%, transparent 100%);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+}
+.edit-notice {
+  flex: 1;
+  font-size: 12.5px;
+  color: var(--accent);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.edit-notice svg {
+  flex-shrink: 0;
+}
+
+/* === FOOTER === */
+.footer {
+  max-width: 1400px;
+  margin: 80px auto 0;
+  padding: 40px 32px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+}
+
+/* === TASK ROW LAYOUT — slider үргэлж харагдана === */
+.task-row {
+  grid-template-columns: 50px 1.6fr 170px 90px 200px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1100px) {
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .company-grid { grid-template-columns: 1fr 1fr; }
+  .compare-grid { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 720px) {
+  .kpi-row, .company-grid { grid-template-columns: 1fr; }
+  .hero { padding: 40px 20px 24px; }
+  .hero h1 { font-size: 32px; }
+  .section-head, .company-grid, .compare-section, .detail-section, .kpi-row { padding-left: 20px; padding-right: 20px; }
+  .task-row {
+    grid-template-columns: 50px 1fr 100px;
+    grid-template-areas:
+      "num name name"
+      "num resp dates"
+      "num progress progress";
+  }
+  .task-num { grid-area: num; }
+  .task-name-cell { grid-area: name; }
+  .task-resp { grid-area: resp; }
+  .task-dates { grid-area: dates; }
+  .task-progress-cell { grid-area: progress; }
+  .bar-group-row { grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* fade-in animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: fadeIn 0.6s ease forwards;
+}
+@keyframes fadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+.delay-5 { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">ТБ</div>
+      <div class="brand-text">Таван Богд Групп</div>
+    </div>
+    <div class="topbar-meta">
+      <span><span class="dot"></span>Идэвхтэй</span>
+      <span>2026 II улирал</span>
+      <span id="todayDate"></span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow fade-in">Хяналтын самбар · Удирдлагын тайлан</div>
+  <h1 class="fade-in delay-1">Shopify нэвтрүүлэлтийн<br><em>нэгдсэн төлөвлөгөө</em></h1>
+  <p class="hero-sub fade-in delay-2">Таван Богд Группын охин компаниудын цахим худалдааны платформ нэвтрүүлэлтийн ахицын хувь, үе шатуудын гүйцэтгэл, нарийвчилсан үүрэг даалгаврын байдал.</p>
+  <div class="hero-actions fade-in delay-3">
+    <button class="btn btn-primary" onclick="document.getElementById('taskPanel').scrollIntoView({behavior:'smooth'})">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <span>Гүйцэтгэлийг засах</span>
+    </button>
+    <button class="btn btn-ghost" onclick="window.print()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Хэвлэх
+    </button>
+    <button class="btn btn-ghost" onclick="resetAll()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      Анхдагч руу буцаах
+    </button>
+  </div>
+</section>
+
+<section class="kpi-row" id="kpiRow"></section>
+
+<div class="section-head">
+  <h2>Компаниудын гүйцэтгэл</h2>
+  <div class="section-sub">Доорх картан дээр дарж дэлгэрэнгүй харна уу</div>
+</div>
+<section class="company-grid" id="companyGrid"></section>
+
+<div class="section-head">
+  <h2>Үе шатуудын харьцуулалт</h2>
+  <div class="section-sub">Компани бүрийн үе шат дахь ахицын зэрэгцүүлсэн дүрслэл</div>
+</div>
+<section class="compare-section">
+  <div class="compare-card">
+    <div class="compare-grid">
+      <div class="compare-legend">
+        <strong>Үе шатуудын тайлбар</strong>
+        <p style="margin-bottom:6px;"><strong style="font-family:var(--serif);font-weight:600;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);">Үе шат 1.</strong> Дотоодын төлбөрийн системийн судалгаа, хөгжүүлэлт</p>
+        <p style="margin-bottom:6px;"><strong style="font-family:var(--serif);font-weight:600;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);">Үе шат 2.</strong> Shopify нэвтрүүлэлт</p>
+        <p style="margin-bottom:6px;"><strong style="font-family:var(--serif);font-weight:600;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);">Үе шат 3.</strong> B2B байгууллагын худалдааны шийдэл</p>
+        <ul>
+          <li><span class="legend-swatch" style="background:var(--accent);"></span>Таван Богд Нура</li>
+          <li><span class="legend-swatch" style="background:var(--gold);"></span>Таван Богд Интернэйшнл</li>
+          <li><span class="legend-swatch" style="background:var(--red);"></span>Улаанбаатар Гурил</li>
+        </ul>
+      </div>
+      <div class="bars-grouped" id="comparisonBars"></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-head">
+  <h2>Дэлгэрэнгүй үүрэг даалгавар</h2>
+  <div class="section-sub" id="taskCount"></div>
+</div>
+<section class="detail-section">
+  <div class="tabs" id="companyTabs"></div>
+  <div class="task-panel" id="taskPanel"></div>
+</section>
+
+<footer class="footer">
+  <div>© 2026 Таван Богд Групп · Дотоод хяналтын самбар</div>
+  <div>Сүүлд шинэчилсэн: <span id="lastUpdate"></span></div>
+</footer>
+
+<script id="dashboardData" type="application/json">{"companies":[{"id":"TBN","name":"Таван Богд Нура ХХК","sector":"Ухаалаг төхөөрөмжийн худалдаа","status":"Идэвхтэй","tasks":[{"num":"1","name":"Үе шат 1: Дотоодын төлбөрийн системийн судалгаа, хөгжүүлэлт","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"1.1","name":"Шийдлийн судалгаа, шинжилгээ","responsible":"Б. Гантулга, Б. Золбоо, Г. Ану","support":"Б. Эрдэнэ, М.Бат-Эрдэнэ","description":"Shopify-ийн стандарт checkout болон тусдаа checkout хуудас гэсэн 2 шийдлийг судалж, тест хийсэн.","progress":1.0,"start":"2026-04-23T00:00:00","end":"2026-05-06T00:00:00","days":10,"is_phase":false},{"num":"1.2","name":"Шийдлийн сонголт боловсруулж, хороогоор батлуулах","responsible":"Г. Ану","support":"Б. Эрдэнэ, М.Бат-Эрдэнэ","description":"Тусдаа checkout хуудсыг сонгож, удирдлагаар батлуулсан. Shopify шимтгэлгүй, дотоодын банкуудтай уян хатан.","progress":1.0,"start":"2026-05-07T00:00:00","end":"2026-05-07T00:00:00","days":1,"is_phase":false},{"num":"1.3","name":"Төлбөрийн системийн back-end хөгжүүлэлт","responsible":"Б. Гантулга","support":"Г. Ану","description":"Дотоодын төлбөрийн системийн back-end logic, API болон QPay холболтын хөгжүүлэлтийг хийж, Shopify checkout flow-тэй уялдуулах","progress":1.0,"start":"2026-05-01T00:00:00","end":"2026-05-12T00:00:00","days":8,"is_phase":false},{"num":"1.4","name":"Checkout хуудас хөгжүүлэлтийн UI/UX дизайн гаргах","responsible":"Б. Энх-Амар","support":"Г. Ану, Б. Гантулга","description":"Дотоодын төлбөрийн системийн шийдэл бүхий B2C checkout хуудасны ерөнхий дизайн layout гаргах","progress":1.0,"start":"2026-05-05T00:00:00","end":"2026-05-06T00:00:00","days":2,"is_phase":false},{"num":"1.5","name":"Checkout хуудасны front-end хөгжүүлэлт ","responsible":"Б. Золбоо","support":"Б. Гантулга, Б. Энх-Амар","description":"Тусдаа checkout хуудасны front-end хөгжүүлэлтийг хийх","progress":1.0,"start":"2026-05-11T00:00:00","end":"2026-05-11T00:00:00","days":1,"is_phase":false},{"num":"1.6","name":"Checkout хуудасны сервэр нээлгэх","responsible":"Б. Золбоо","support":"Г. Ану, Дэд бүтцийн алба","description":"Checkout хуудас байршуулах зориулалттай сервэр орчны ерөнхий ажиллагааг тодорхойлж, сервер нээлгэн, deployment болон хандалтын тохиргоог хийх","progress":1.0,"start":"2026-05-12T00:00:00","end":"2026-05-12T00:00:00","days":1,"is_phase":false},{"num":"1.7","name":"Checkout хуудасны домэйн авах, тохиргоо хийх","responsible":"Б. Золбоо","support":"Б. Гантулга","description":"Checkout хуудасны domain болон SSL тохиргоог хийж, production орчинд холбох","progress":1.0,"start":"2026-05-13T00:00:00","end":"2026-05-13T00:00:00","days":1,"is_phase":false},{"num":"1.8","name":"Checkout хуудасны ерөнхий ажиллагаа тест","responsible":"Б. Мөнхтуул","support":"Б. Золбоо","description":"Checkout flow, form validation, responsive байдал болон хэрэглэгчийн ерөнхий ажиллагааны тест хийх","progress":1.0,"start":"2026-05-12T00:00:00","end":"2026-05-12T00:00:00","days":1,"is_phase":false},{"num":"1.9","name":"QPay credentials авах- дэмжлэг","responsible":"Б. Баярням","support":"Г. Ану","description":"Таван Богд Нура ХХК QPay-д мерчантаар бүртгүүлсэний дагуу холбогдох credentials-г авч холболтыг хийлгэх","progress":0.3,"start":"2026-05-15T00:00:00","end":"2026-05-25T00:00:00","days":7,"is_phase":false},{"num":"1.10","name":"QPay холболт тест хийх","responsible":"Б. Мөнхтуул","support":"Б. Гантулга","description":"QPay төлбөр үүсэх, callback хүлээн авах, гүйлгээний төлөв шинэчлэгдэх процессуудыг тестлэх","progress":0.0,"start":"2026-05-21T00:00:00","end":"2026-05-22T00:00:00","days":2,"is_phase":false},{"num":"1.11","name":"Нэвтрүүлэлтийн дараах төлбөрийн систем үндсэн тест","responsible":"Б. Мөнхтуул","support":"Б. Гантулга","description":"Production орчинд төлбөрийн системийн үндсэн урсгал, гүйлгээ амжилттай бүртгэгдэх болон алдааны нөхцөлүүдийг шалгаж тест хийх","progress":0.7,"start":"2026-05-15T00:00:00","end":"2026-05-28T00:00:00","days":10,"is_phase":false},{"num":"2","name":"Үе шат 2: Shopify нэвтрүүлэлт - Ухаалаг төхөөрөмжийн худалдаа","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"2.1","name":"Бүтээгдэхүүний дата бэлтгэх","responsible":"Борлуулалтын баг","support":"Г. Ану","description":"Бүтээгдэхүүний нэр, тайлбар, зураг, үнэ, ангилал, контентын мэдээллийг бэлтгэж өгнө.","progress":0.3,"start":"2026-05-12T00:00:00","end":"2026-05-20T00:00:00","days":7,"is_phase":false},{"num":"2.2","name":"Вэбсайтын контент, дата бэлтгэх","responsible":"Маркетингийн баг","support":"Г. Ану","description":"Вэбсайтад орох контент, дата мэдээллийг нэгтгэн явуулах","progress":0.3,"start":"2026-05-13T00:00:00","end":"2026-05-21T00:00:00","days":null,"is_phase":false},{"num":"2.3","name":"Theme худалдан авах, customize хийх","responsible":"Борлуулалт, маркетингийн баг","support":"Г. Ану","description":"https://themes.shopify.com/themes/futurer/presets/basser","progress":0.1,"start":"2026-05-12T00:00:00","end":"2026-05-20T00:00:00","days":7,"is_phase":false},{"num":"2.4","name":"Shopify дэлгүүр advanced эрх дээр худалдан авч, үүсгэх","responsible":"Б. Золбоо","support":"Г. Ану","description":"Shopify Advanced дээр дэлгүүр үүсгэх, theme суулгах, брэндийн өнгө, логод тохируулах.","progress":1.0,"start":"2026-05-07T00:00:00","end":"2026-05-07T00:00:00","days":1,"is_phase":false},{"num":"2.5","name":"Домэйн тохируулах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Компанийн домэйн холбох, SSL идэвхжүүлэх","progress":0.0,"start":"2026-05-25T00:00:00","end":"2026-05-25T00:00:00","days":1,"is_phase":false},{"num":"2.6","name":"Бүтээгдэхүүний мастер датаг янзалж, импорт хийх","responsible":"Б. Гантулга","support":"Борлуулалтын баг","description":"Бүтээгдэхүүний дата, зураг, тайлбар, үнэ, хувилбаруудыг Shopify дээр оруулах.","progress":0.7,"start":"2026-05-20T00:00:00","end":"2026-05-25T00:00:00","days":4,"is_phase":false},{"num":"2.7","name":"Бүтээгдэхүүнийг ангилах, collection-д хуваарилах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Барааны ангилал, цэсний бүтэц, коллекцийг Shopify дээр тохируулах.","progress":1.0,"start":"2026-05-20T00:00:00","end":"2026-05-25T00:00:00","days":4,"is_phase":false},{"num":"2.8","name":"ERP интеграцтай холбоотой шаардлага боловсруулах","responsible":"Г. Ану","support":"Б. Золбоо, Б. Гантулга","description":"Shopify болон Odoo ERP v19 системийн интеграцтай холбоотой хөгжүүлэлтийн ажлын шаардлагыг тодорхойлж, хөгжүүлэлтийн даалгавар боловсруулж хүргүүлэх","progress":1.0,"start":"2026-05-19T00:00:00","end":"2026-05-19T00:00:00","days":1,"is_phase":false},{"num":"2.9","name":"ERP интеграц- Үлдэгдэл","responsible":"Б. Золбоо","support":"Г. Ану","description":"ERP-ийн бодит үлдэгдлийг Shopify-д шинэчлэх хоёр чиглэлт синхрон хөгжүүлэлт.","progress":0.3,"start":"2026-05-15T00:00:00","end":"2026-05-28T00:00:00","days":10,"is_phase":false},{"num":"2.10","name":"ERP интеграц- Захиалга","responsible":"Б. Золбоо","support":"Г. Ану","description":"Shopify захиалга ERP-д автоматаар үүсгэх, харилцагч таних, төлөв удирдах хөгжүүлэлт.","progress":0.2,"start":"2026-05-18T00:00:00","end":"2026-05-30T00:00:00","days":10,"is_phase":false},{"num":"2.11","name":"ERP интеграц- Хүргэлт","responsible":"Б. Золбоо","support":"Г. Ану","description":"Хүргэлтийн төлвийг ERP-аас Shopify руу шинэчлэх хөгжүүлэлт.","progress":0.1,"start":"2026-05-20T00:00:00","end":"2026-05-30T00:00:00","days":8,"is_phase":false},{"num":"2.12","name":"Checkout хуудсыг Shopify дэлгүүрт холбох, апп суурилуулах","responsible":"Б. Гантулга","support":"Г. Ану","description":"1-р үе шатанд хөгжүүлсэн checkout хуудсыг Shopify дэлгүүрт холбох, QPay идэвхжүүлэх.","progress":1.0,"start":"2026-05-25T00:00:00","end":"2026-05-28T00:00:00","days":4,"is_phase":false},{"num":"2.13","name":"Бүрэн тест","responsible":"Б. Мөнхтуул","support":"Хөгжүүлэгчид","description":"Захиалга, төлбөр, үлдэгдэл, хүргэлт, ERP синхрон, аюулгүй байдлын бүрэн тест.","progress":0.0,"start":"2026-05-28T00:00:00","end":"2026-05-31T00:00:00","days":2,"is_phase":false},{"num":"2.14","name":"Privacy Policy байршуулах","responsible":"Б. Золбоо","support":"Г. Ану","description":"Нууцлалын бодлого хуудсыг Shopify дэлгүүрт байршуулах.","progress":0.0,"start":"2026-05-25T00:00:00","end":"2026-05-28T00:00:00","days":4,"is_phase":false},{"num":"2.15","name":"Дэлгүүр нээх (Go-Live)","responsible":"Б. Гантулга","support":"Г. Ану","description":"Бүх тест амжилттай дууссаны дараа дэлгүүрийг нийтэд нээнэ.","progress":0.0,"start":"2026-06-01T00:00:00","end":"2026-06-01T00:00:00","days":1,"is_phase":false},{"num":"2.16","name":"Тогтворжуулалт, Shopify ашиглалтын сургалт орох","responsible":"Г. Ану","support":"Хөгжүүлэгчид","description":"Нээсний дараах эхний 2 долоо хоногт алдаа засах, гүйцэтгэлийн хяналт.","progress":0.0,"start":"2026-06-01T00:00:00","end":"2026-06-15T00:00:00","days":11,"is_phase":false},{"num":"3","name":"Үе шат 3: B2B байгууллагын худалдааны шийдэл","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"3.1","name":"B2B шаардлага тодорхойлох","responsible":"Г. Ану","support":"Б. Гантулга","description":"Байгууллагын худалдан авагчдын хэрэгцээ, бөөний үнийн бодлого, нэхэмжлэхийн процессыг тодорхойлох.","progress":1.0,"start":"2026-05-15T00:00:00","end":"2026-05-15T00:00:00","days":1,"is_phase":false},{"num":"3.2","name":"B2B login хуудас UI/UX дизайн гаргах","responsible":"Б. Энх-Амар","support":"Г. Ану, Б. Гантулга","description":"Байгууллагууд тусдаа нэвтэрч бөөний худалдан авалтын захиалга үүсгэх хуудасны дизайн гаргах","progress":0.5,"start":"2026-06-01T00:00:00","end":"2026-06-05T00:00:00","days":5,"is_phase":false},{"num":"3.3","name":"B2B портал хөгжүүлэлт","responsible":"Б. Гантулга","support":"Г. Ану","description":"Нэвтрэлт, бөөний үнэ, сагс, захиалга илгээх, нэхэмжлэхээр төлбөр функцүүдийг хөгжүүлэх.","progress":0.5,"start":"2026-05-19T00:00:00","end":"2026-06-15T00:00:00","days":20,"is_phase":false},{"num":"3.4","name":"B2B ERP интеграц","responsible":"Б. Гантулга","support":"ERP хөгжүүлэлтийн баг","description":"B2B захиалга ERP-д автоматаар үүсэх, нэхэмжлэх үүсэх, төлбөрийн төлөв хянах интеграц.","progress":0.0,"start":"2026-06-05T00:00:00","end":"2026-06-12T00:00:00","days":6,"is_phase":false},{"num":"3.5","name":"B2B бүртгэлийн хуудасны тест","responsible":"Б. Мөнхтуул","support":"Б. Гантулга","description":"Байгууллагын хэрэглэгчидтэй UAT тест, нэхэмжлэхийн урсгал шалгах.","progress":0.0,"start":"2026-06-10T00:00:00","end":"2026-06-13T00:00:00","days":3,"is_phase":false},{"num":"3.6","name":"B2B портал нэвтрүүлэх","responsible":"Б. Гантулга","support":"Г. Ану","description":"Тест амжилттай дууссаны дараа B2B порталыг байгууллагын хэрэглэгчдэд нээнэ.","progress":0.0,"start":"2026-06-15T00:00:00","end":"2026-06-15T00:00:00","days":1,"is_phase":false}]},{"id":"TBI","name":"Таван Богд Интернэйшнл ХХК","sector":"Дарсны брэнд - Шингэн хүнсний худалдаа","status":"Эхэлсэн","tasks":[{"num":"1","name":"Үе шат 1: TBI талаас гүйцэтгэх ажлууд","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"1.1","name":"Shopify Advanced дээр админ эрх тохируулах","responsible":"Систем админ М. Нарангарав","support":"Г. Ану","description":"Shopify Advanced эрхийг эхний 3 сарын 1 ам.долларын хөнгөлөлттэй авч дэлгүүрийг нээх","progress":1.0,"start":"2026-05-07T00:00:00","end":"2026-05-07T00:00:00","days":1,"is_phase":false},{"num":"1.2","name":"Shopify Plus эрхийн тохиргоог авах","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"Shopify талтай холбогдож компанийн санхүүгийн тайлангаа явуулах, 1 жилийн гэрээ хийх ","progress":0.5,"start":"2026-04-29T00:00:00","end":"2026-05-20T00:00:00","days":null,"is_phase":false},{"num":"1.3","name":"Бүтээгдэхүүн үүсгэх","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"Бүтээгдэхүүний мастер датаг оруулах (SKU, зураг, тайлбар г.м мэдээлэл)","progress":0.5,"start":"2026-07-15T00:00:00","end":"2026-07-30T00:00:00","days":12,"is_phase":false},{"num":"1.4","name":"Theme худалдан авах, customize хийх","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"https://themes.shopify.com/themes/vincent/presets/oakland","progress":0.2,"start":"2026-05-13T00:00:00","end":"2026-05-14T00:00:00","days":null,"is_phase":false},{"num":"1.5","name":"Загвар (theme) сонгох, publish хийх, үндсэн хуудас тохируулах ","responsible":"Маркетингийн албаны дарга Б. Ганхүсэл","support":"Бизнес хариуцагч","description":"Худалдан авсан theme-тэй холбоотой тохиргоог хийх","progress":0.8,"start":"2026-05-15T00:00:00","end":"2026-05-29T00:00:00","days":null,"is_phase":false},{"num":"1.6","name":"Домэйн, SSL тохиргоо","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"Вэбсайтын домэйн холболт хийх, DNS тохиргоо болон SSL сертификатыг идэвхжүүлж аюулгүй холболтыг хангах","progress":1.0,"start":"2026-05-14T00:00:00","end":"2026-05-15T00:00:00","days":null,"is_phase":false},{"num":"1.7","name":"Оч 7.7 ERP технологийн боломжууд тодорхойлох, холболт дээр мэдээлэл өгөх, нэмэлт хөгжүүлэлт шаардлагатай эсэх","responsible":"Систем админ М. Нарангарав","support":"Бизнес хариуцагч","description":"Нэвтрүүлэлтийн багт боломжит холболтын талаар мэдээлэл авах, шаардлагатай бол ERP хариуцагч талаар нэмэлт хөгжүүлэлт хийлгэх","progress":0.0,"start":"2026-05-07T00:00:00","end":"2026-06-30T00:00:00","days":null,"is_phase":false},{"num":"2","name":"Үе шат 2: Shopify нэвтрүүлэлт","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"2.1","name":"Вэбсайтын тохиргоо шалгах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Вэбсайтын үндсэн тохиргоо, контент, navigation болон publish төлөвийг шалгаж баталгаажуулах\n","progress":0.0,"start":"2026-06-19T00:00:00","end":"2026-06-30T00:00:00","days":8,"is_phase":false},{"num":"2.2","name":"Бүтээгдэхүүний дата тулгах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Бүтээгдэхүүний мастер дата, ангилал, үнэ, зураг болон бусад шаардлагатай мэдээллийг системд тулгаж шалгах","progress":0.0,"start":"2026-06-20T00:00:00","end":"2026-07-01T00:00:00","days":8,"is_phase":false},{"num":"2.3","name":"Төлбөрийн системийн апп суулгах","responsible":"Б. Гантулга","support":"Г. Ану","description":"Дотоодын төлбөрийн системийн апп суулгаж, Shopify checkout-той холбон үндсэн тохиргоог хийх","progress":0.0,"start":"2026-06-21T00:00:00","end":"2026-07-02T00:00:00","days":null,"is_phase":false},{"num":"2.4","name":"ERP интеграц","responsible":"Б. Золбоо","support":"Г. Ану","description":"OdooERP интеграц нэвтрүүлэх.","progress":0.0,"start":"2026-06-22T00:00:00","end":"2026-07-03T00:00:00","days":10,"is_phase":false},{"num":"2.5","name":"Тест ба Go-Live","responsible":"Б. Гантулга, Б. Золбоо","support":"Технологи хариуцагч","description":"Бүрэн тест хийж, дэлгүүрийг нээх.","progress":0.0,"start":"2026-06-23T00:00:00","end":"2026-07-04T00:00:00","days":9,"is_phase":false},{"num":"3","name":"Үе шат 3: B2B шийдэл","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"3.1","name":"B2B шаардлага","responsible":"Бизнес хариуцагч","support":"","description":"B2B байгууллагын худалдааны шаардлага тодорхойлох.","progress":0.5,"start":"2026-05-07T00:00:00","end":"2026-05-07T00:00:00","days":1,"is_phase":false},{"num":"3.2","name":"B2B нэвтрүүлэлт","responsible":"Технологи хариуцагч","support":"","description":"Нура дээр хэрэгжсэн B2B порталыг тохируулж нэвтрүүлэх.","progress":0.0,"start":"2026-09-10T00:00:00","end":"2026-09-20T00:00:00","days":7,"is_phase":false}]},{"id":"UBF","name":"Улаанбаатар Гурил ХХК","sector":"Мон Бийф - Гурил, гурилан бүтээгдэхүүн","status":"Эхэлсэн","tasks":[{"num":"1","name":"Үе шат 1: Бэлтгэл судалгаа","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"1.1","name":"Бүтээгдэхүүний цахим худалдааны загвар","responsible":"Бизнес хариуцач","support":"Борлуулалт","description":"Хүнсний барааны цахим худалдааны загвар, хүргэлтийн зохион байгуулалт судлах.","progress":0.0,"start":"2026-09-01T00:00:00","end":"2026-09-15T00:00:00","days":11,"is_phase":false},{"num":"1.2","name":"B2B бөөний сувгийн нөхцөл","responsible":"Бизнес хариуцач","support":"","description":"Бөөний худалдаачдын одоогийн харилцааг цахим хэлбэрт шилжүүлэх судалгаа.","progress":0.0,"start":"2026-09-15T00:00:00","end":"2026-09-30T00:00:00","days":12,"is_phase":false},{"num":"2","name":"Үе шат 2: Shopify нэвтрүүлэлт","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"2.1","name":"Дэлгүүр үүсгэх","responsible":"Технологи хариуцач","support":"","description":"Shopify дэлгүүр үүсгэх, theme, домэйн тохируулах.","progress":1.0,"start":"2026-05-06T00:00:00","end":"2026-05-07T00:00:00","days":2,"is_phase":false},{"num":"2.2","name":"Бүтээгдэхүүний дата","responsible":"Борлуулалт","support":"","description":"Гурил, гурилан бүтээгдэхүүний дата бэлтгэх.","progress":0.0,"start":"2026-10-01T00:00:00","end":"2026-10-15T00:00:00","days":11,"is_phase":false},{"num":"2.3","name":"ERP интеграц /Odoo ERP15/","responsible":"Технологи хариуцач","support":"","description":"OdooERP интеграц нэвтрүүлэх.","progress":0.0,"start":"2026-10-10T00:00:00","end":"2026-10-25T00:00:00","days":10,"is_phase":false},{"num":"2.4","name":"Хүргэлтийн зохион байгуулалт","responsible":"Бизнес хариуцач","support":"","description":"Хүнсний барааны хүргэлтийн логистикийг тохируулах.","progress":0.0,"start":"2026-10-15T00:00:00","end":"2026-10-30T00:00:00","days":12,"is_phase":false},{"num":"2.5","name":"Тест ба Go-Live","responsible":"Бизнес хариуцач","support":"Технологи хариуцач","description":"Бүрэн тест хийж, дэлгүүрийг нээх.","progress":0.0,"start":"2026-10-25T00:00:00","end":"2026-11-01T00:00:00","days":5,"is_phase":false},{"num":"3","name":"Үе шат 3: B2B бөөний шийдэл","responsible":"","support":"","description":"","progress":null,"start":null,"end":null,"days":null,"is_phase":true},{"num":"3.1","name":"Бөөний B2B шаардлага","responsible":"Бизнес хариуцач","support":"","description":"Бөөний худалдаачдад зориулсан тусдаа шаардлага тодорхойлох.","progress":0.0,"start":"2026-11-01T00:00:00","end":"2026-11-10T00:00:00","days":7,"is_phase":false},{"num":"3.2","name":"B2B нэвтрүүлэлт","responsible":"Технологи хариуцач","support":"","description":"B2B порталыг гурилын бөөний худалдаанд тохируулж нэвтрүүлэх.","progress":0.0,"start":"2026-11-10T00:00:00","end":"2026-11-25T00:00:00","days":12,"is_phase":false}]}]}</script>
+
+<script>
+// === LOAD DATA ===
+const RAW_DATA = JSON.parse(document.getElementById('dashboardData').textContent);
+const STORAGE_KEY = 'tbg_shopify_dashboard_v1';
+
+let state = loadState();
+let activeCompanyId = state.companies[0].id;
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      // Merge: ensure structure matches RAW_DATA
+      if (parsed && parsed.companies && parsed.companies.length === RAW_DATA.companies.length) {
+        return parsed;
+      }
+    }
+  } catch(e) { console.warn('Storage load failed:', e); }
+  return JSON.parse(JSON.stringify(RAW_DATA));
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e) { console.warn('Storage save failed:', e); }
+}
+
+function resetAll() {
+  if (!confirm('Бүх засварыг устгаж, анхдагч утга руу буцаах уу?')) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  state = JSON.parse(JSON.stringify(RAW_DATA));
+  renderAll();
+}
+
+// === CALCULATIONS ===
+function getPhaseTasks(company, phaseNumber) {
+  return company.tasks.filter(t => {
+    if (t.is_phase) return false;
+    const num = String(t.num);
+    return num.startsWith(phaseNumber + '.');
+  });
+}
+
+function calcPhaseProgress(company, phaseNumber) {
+  const tasks = getPhaseTasks(company, phaseNumber);
+  if (tasks.length === 0) return 0;
+  const sum = tasks.reduce((s, t) => s + (t.progress || 0), 0);
+  return sum / tasks.length;
+}
+
+function calcCompanyOverall(company) {
+  const tasks = company.tasks.filter(t => !t.is_phase);
+  if (tasks.length === 0) return 0;
+  const sum = tasks.reduce((s, t) => s + (t.progress || 0), 0);
+  return sum / tasks.length;
+}
+
+function calcCompanyTaskCount(company) {
+  return company.tasks.filter(t => !t.is_phase).length;
+}
+
+function calcCompletedTaskCount(company) {
+  return company.tasks.filter(t => !t.is_phase && (t.progress || 0) >= 1).length;
+}
+
+function calcGroupOverall() {
+  return state.companies.reduce((s, c) => s + calcCompanyOverall(c), 0) / state.companies.length;
+}
+
+function progressClass(pct) {
+  if (pct >= 1) return 'complete';
+  if (pct >= 0.6) return 'high';
+  if (pct >= 0.3) return 'mid';
+  if (pct > 0) return 'low';
+  return 'zero';
+}
+
+function pctText(v) {
+  return Math.round(v * 100) + '%';
+}
+
+function fmtDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return d.toLocaleDateString('mn-MN', { month: '2-digit', day: '2-digit' });
+}
+
+// === RENDER KPI ===
+function renderKPI() {
+  const group = calcGroupOverall();
+  const totalTasks = state.companies.reduce((s, c) => s + calcCompanyTaskCount(c), 0);
+  const completed = state.companies.reduce((s, c) => s + calcCompletedTaskCount(c), 0);
+  const activeCount = state.companies.filter(c => calcCompanyOverall(c) > 0).length;
+
+  document.getElementById('kpiRow').innerHTML = `
+    <div class="kpi is-primary fade-in delay-1">
+      <div class="kpi-art">%</div>
+      <div class="kpi-label">Группын нийт гүйцэтгэл</div>
+      <div class="kpi-value">${(group * 100).toFixed(1)}<span class="unit">%</span></div>
+      <div class="kpi-meta">${state.companies.length} компани · 3 үе шат</div>
+      <div class="kpi-bar-mini"><div class="kpi-bar-mini-fill" style="width:${group * 100}%"></div></div>
+    </div>
+    <div class="kpi fade-in delay-2">
+      <div class="kpi-label">Идэвхтэй компани</div>
+      <div class="kpi-value">${activeCount}<span class="unit">/${state.companies.length}</span></div>
+      <div class="kpi-meta">Ажил эхэлсэн</div>
+    </div>
+    <div class="kpi fade-in delay-3">
+      <div class="kpi-label">Нийт үүрэг</div>
+      <div class="kpi-value">${totalTasks}</div>
+      <div class="kpi-meta">Бүх компани нэгтгэн</div>
+    </div>
+    <div class="kpi fade-in delay-4">
+      <div class="kpi-label">Дууссан үүрэг</div>
+      <div class="kpi-value">${completed}<span class="unit">/${totalTasks}</span></div>
+      <div class="kpi-meta">${Math.round(completed/totalTasks*100)}% гүйцэтгэгдсэн</div>
+      <div class="kpi-bar-mini"><div class="kpi-bar-mini-fill" style="width:${completed/totalTasks*100}%"></div></div>
+    </div>
+  `;
+}
+
+// === RENDER COMPANIES ===
+function statusFor(company) {
+  const p = calcCompanyOverall(company);
+  if (p >= 0.5) return { class: 'active', label: 'Идэвхтэй' };
+  if (p > 0) return { class: 'started', label: 'Эхэлсэн' };
+  return { class: 'planning', label: 'Төлөвлөгөөнд' };
+}
+
+function renderCompanyCards() {
+  const grid = document.getElementById('companyGrid');
+  grid.innerHTML = state.companies.map((c, i) => {
+    const overall = calcCompanyOverall(c);
+    const status = statusFor(c);
+    const taskTotal = calcCompanyTaskCount(c);
+    const taskDone = calcCompletedTaskCount(c);
+    const phases = [1, 2, 3].map(n => ({
+      n,
+      pct: calcPhaseProgress(c, n),
+      name: ['Төлбөрийн систем', 'Shopify нэвтрүүлэлт', 'B2B шийдэл'][n-1]
+    }));
+
+    return `
+      <div class="company-card fade-in delay-${i+1}" data-id="${c.id}" onclick="selectCompany('${c.id}')">
+        <div class="company-head">
+          <div>
+            <div class="company-id">${c.id} · ${String(i+1).padStart(2,'0')}</div>
+            <div class="company-name">${c.name}</div>
+            <div class="company-sector">${c.sector}</div>
+          </div>
+          <div class="status-pill ${status.class}"><span class="dot-s"></span>${status.label}</div>
+        </div>
+
+        <div class="overall-block">
+          <div class="overall-num">${Math.round(overall * 100)}<span class="pct">%</span></div>
+          <div class="overall-label-block">
+            Нийт гүйцэтгэл
+            <span class="count">${taskDone} / ${taskTotal} даалгавар дууссан</span>
+          </div>
+        </div>
+
+        <div class="phase-list">
+          ${phases.map(p => `
+            <div class="phase-item">
+              <div class="phase-row">
+                <span class="phase-name"><span class="phase-num">У${p.n}</span>${p.name}</span>
+                <span class="phase-pct">${Math.round(p.pct * 100)}%</span>
+              </div>
+              <div class="bar"><div class="bar-fill ${progressClass(p.pct)}" style="width:${p.pct * 100}%"></div></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="company-cta">
+          <span>Дэлгэрэнгүй харах</span>
+          <span class="arr">→</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// === RENDER COMPARISON CHART ===
+function renderComparison() {
+  const phaseInfo = [
+    { num: 1, label: 'Үе шат 1', sub: 'Төлбөрийн систем' },
+    { num: 2, label: 'Үе шат 2', sub: 'Shopify нэвтрүүлэлт' },
+    { num: 3, label: 'Үе шат 3', sub: 'B2B шийдэл' }
+  ];
+  const wrap = document.getElementById('comparisonBars');
+  wrap.innerHTML = phaseInfo.map(p => `
+    <div class="bar-group-row">
+      <div class="bar-group-label">${p.label}<small>${p.sub}</small></div>
+      <div class="bar-group-bars">
+        ${state.companies.map(c => {
+          const pct = calcPhaseProgress(c, p.num);
+          return `
+            <div class="bar-group-bar">
+              <div class="bar-grp-track">
+                <div class="bar-grp-fill ${c.id.toLowerCase()}" style="width:${Math.max(pct * 100, 2)}%">
+                  ${pct >= 0.15 ? c.id : ''}
+                </div>
+              </div>
+              <div class="bar-grp-pct">${Math.round(pct * 100)}%</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// === RENDER TASK DETAIL ===
+function selectCompany(id) {
+  activeCompanyId = id;
+  renderTabs();
+  renderTaskPanel();
+  document.getElementById('taskPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderTabs() {
+  document.getElementById('companyTabs').innerHTML = state.companies.map(c => `
+    <button class="tab ${c.id === activeCompanyId ? 'is-active' : ''}" onclick="selectCompany('${c.id}')">
+      <span class="tab-id">${c.id}</span>
+      <span>${c.name}</span>
+    </button>
+  `).join('');
+}
+
+function renderTaskPanel() {
+  const company = state.companies.find(c => c.id === activeCompanyId);
+  const overall = calcCompanyOverall(company);
+  const total = calcCompanyTaskCount(company);
+  const done = calcCompletedTaskCount(company);
+  const inProgress = company.tasks.filter(t => !t.is_phase && (t.progress || 0) > 0 && (t.progress || 0) < 1).length;
+  const notStarted = total - done - inProgress;
+
+  document.getElementById('taskCount').textContent = `${total} үүрэг даалгавар`;
+
+  const phases = company.tasks.filter(t => t.is_phase);
+
+  document.getElementById('taskPanel').innerHTML = `
+    <div class="task-panel-head">
+      <div>
+        <div class="panel-title">${company.name}</div>
+        <div class="panel-sub">${company.sector}</div>
+      </div>
+      <div class="panel-stats">
+        <div class="panel-stat"><div class="v">${Math.round(overall * 100)}%</div><div class="l">Нийт гүйцэтгэл</div></div>
+        <div class="panel-stat"><div class="v" style="color:var(--green)">${done}</div><div class="l">Дууссан</div></div>
+        <div class="panel-stat"><div class="v" style="color:var(--gold)">${inProgress}</div><div class="l">Хийгдэж байгаа</div></div>
+        <div class="panel-stat"><div class="v muted">${notStarted}</div><div class="l">Эхлээгүй</div></div>
+      </div>
+    </div>
+
+    <div class="edit-controls">
+      <div class="edit-notice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Даалгавар бүрийн <strong>slider-ыг чирэх</strong>-эд гүйцэтгэлийн хувь өөрчлөгдөж, бүх дүрслэл шууд шинэчлэгдэнэ. Өөрчлөлт автоматаар хадгалагдана.</span>
+      </div>
+    </div>
+
+    ${phases.map((phase, pi) => {
+      const pNum = pi + 1;
+      const phaseTasks = getPhaseTasks(company, pNum);
+      const phasePct = calcPhaseProgress(company, pNum);
+      const phCls = progressClass(phasePct);
+      const phColor = phCls === 'complete' ? 'var(--green)' : phCls === 'high' ? 'var(--accent)' : phCls === 'mid' ? 'var(--gold)' : phCls === 'low' ? 'var(--red)' : 'var(--ink-mute)';
+      return `
+        <div class="phase-section">
+          <div class="phase-header">
+            <div class="phase-header-left">
+              <span class="phase-badge">ҮЕ ШАТ ${pNum}</span>
+              <span class="phase-title">${phase.name.replace(/^Үе шат \d+:\s*/i, '')}</span>
+            </div>
+            <div class="phase-progress">
+              <span class="phase-progress-num">${Math.round(phasePct * 100)}%</span>
+              <div class="phase-mini-bar"><div class="phase-mini-bar-fill" style="width:${phasePct * 100}%; background:${phColor};"></div></div>
+            </div>
+          </div>
+          ${phaseTasks.map(t => renderTaskRow(t, company.id)).join('')}
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+function renderTaskRow(task, companyId) {
+  const pct = task.progress || 0;
+  const cls = progressClass(pct);
+  const pctClass = cls === 'complete' ? 'complete-pct' : cls === 'high' ? 'high-pct' : cls === 'mid' ? 'mid-pct' : cls === 'low' ? 'low-pct' : 'zero-pct';
+  const barColorVar = cls === 'complete' ? 'var(--green)' : cls === 'high' ? 'var(--accent)' : cls === 'mid' ? 'var(--gold)' : cls === 'low' ? 'var(--red)' : 'var(--ink-mute)';
+  const taskId = `${companyId}-${String(task.num).replace('.', '_')}`;
+
+  return `
+    <div class="task-row" data-task-id="${taskId}">
+      <div class="task-num">${task.num}</div>
+      <div class="task-name-cell">
+        <div class="task-name">${task.name}</div>
+        ${task.description ? `<div class="task-desc">${task.description}</div>` : ''}
+      </div>
+      <div class="task-resp">
+        <span class="resp-label">Хариуцах</span>
+        ${task.responsible || '—'}
+        ${task.support ? `<div style="margin-top:4px;"><span class="resp-label">Дэмжих</span>${task.support}</div>` : ''}
+      </div>
+      <div class="task-dates">
+        ${task.start ? fmtDate(task.start) : '—'}<br>
+        <span style="color:var(--ink-mute)">↓</span><br>
+        ${task.end ? fmtDate(task.end) : '—'}
+      </div>
+      <div class="task-progress-cell">
+        <div class="task-prog-top">
+          <span style="color:var(--ink-mute);font-size:10px;text-transform:uppercase;letter-spacing:0.08em;">Гүйцэтгэл</span>
+          <span class="${pctClass}" data-role="pct-label">${Math.round(pct * 100)}%</span>
+        </div>
+        <div class="task-bar"><div class="task-bar-fill" data-role="bar-fill" style="width:${pct * 100}%; background:${barColorVar};"></div></div>
+        <div class="task-slider-row">
+          <input type="range" min="0" max="100" step="5" value="${Math.round(pct * 100)}"
+            data-company="${companyId}" data-task="${task.num}" data-role="slider" />
+          <span class="slider-val" data-role="slider-val">${Math.round(pct * 100)}%</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// === EDIT ===
+function updateTaskProgress(companyId, taskNum, value, sliderEl) {
+  const company = state.companies.find(c => c.id === companyId);
+  if (!company) return;
+  const task = company.tasks.find(t => String(t.num) === String(taskNum));
+  if (!task) return;
+
+  const pct = value / 100;
+  task.progress = pct;
+
+  // Update slider's own value display
+  const row = sliderEl.closest('.task-row');
+  if (row) {
+    const cls = progressClass(pct);
+    const pctClass = cls === 'complete' ? 'complete-pct' : cls === 'high' ? 'high-pct' : cls === 'mid' ? 'mid-pct' : cls === 'low' ? 'low-pct' : 'zero-pct';
+    const barColor = cls === 'complete' ? 'var(--green)' : cls === 'high' ? 'var(--accent)' : cls === 'mid' ? 'var(--gold)' : cls === 'low' ? 'var(--red)' : 'var(--ink-mute)';
+    const valLabel = row.querySelector('[data-role="slider-val"]');
+    const pctLabel = row.querySelector('[data-role="pct-label"]');
+    const barFill = row.querySelector('[data-role="bar-fill"]');
+    if (valLabel) valLabel.textContent = value + '%';
+    if (pctLabel) {
+      pctLabel.textContent = Math.round(pct * 100) + '%';
+      pctLabel.className = pctClass;
+    }
+    if (barFill) {
+      barFill.style.width = (pct * 100) + '%';
+      barFill.style.background = barColor;
+    }
+  }
+
+  saveState();
+
+  // Re-render summary sections (cheap)
+  renderKPI();
+  renderCompanyCards();
+  renderComparison();
+
+  // Update active panel header stats and phase progress
+  if (companyId === activeCompanyId) {
+    const c = state.companies.find(x => x.id === activeCompanyId);
+    const overall = calcCompanyOverall(c);
+    const total = calcCompanyTaskCount(c);
+    const done = calcCompletedTaskCount(c);
+    const inProg = c.tasks.filter(t => !t.is_phase && (t.progress || 0) > 0 && (t.progress || 0) < 1).length;
+    const ns = total - done - inProg;
+    const stats = document.querySelectorAll('#taskPanel .panel-stat .v');
+    if (stats[0]) stats[0].textContent = Math.round(overall * 100) + '%';
+    if (stats[1]) stats[1].textContent = done;
+    if (stats[2]) stats[2].textContent = inProg;
+    if (stats[3]) stats[3].textContent = ns;
+    document.querySelectorAll('#taskPanel .phase-section').forEach((sec, idx) => {
+      const ph = calcPhaseProgress(c, idx + 1);
+      const phCls = progressClass(ph);
+      const phColor = phCls === 'complete' ? 'var(--green)' : phCls === 'high' ? 'var(--accent)' : phCls === 'mid' ? 'var(--gold)' : phCls === 'low' ? 'var(--red)' : 'var(--ink-mute)';
+      const numEl = sec.querySelector('.phase-progress-num');
+      const fillEl = sec.querySelector('.phase-mini-bar-fill');
+      if (numEl) numEl.textContent = Math.round(ph * 100) + '%';
+      if (fillEl) { fillEl.style.width = (ph * 100) + '%'; fillEl.style.background = phColor; }
+    });
+  }
+}
+
+// Event delegation for sliders — works on dynamically rendered content
+document.addEventListener('input', function(e) {
+  if (e.target && e.target.matches('input[type="range"][data-role="slider"]')) {
+    const companyId = e.target.getAttribute('data-company');
+    const taskNum = e.target.getAttribute('data-task');
+    updateTaskProgress(companyId, taskNum, e.target.value, e.target);
+  }
+});
+
+// === MAIN ===
+function renderAll() {
+  renderKPI();
+  renderCompanyCards();
+  renderComparison();
+  renderTabs();
+  renderTaskPanel();
+}
+
+document.getElementById('todayDate').textContent = new Date().toLocaleDateString('mn-MN', { year: 'numeric', month: 'long', day: 'numeric' });
+document.getElementById('lastUpdate').textContent = new Date().toLocaleDateString('mn-MN', { year: 'numeric', month: 'long', day: 'numeric' });
+
+renderAll();
+</script>
+</body>
+</html>
